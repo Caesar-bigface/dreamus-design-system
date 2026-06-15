@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- @dsCard group="5 · Spacing" name="Hairlines & lines" subtitle="rule · soft edge · dashed · grid · ring" viewport="700x300" -->
+<html lang="ko"><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<link rel="stylesheet" href="_card.css"/>
+<title>Hairlines</title>
+<style>
+  .lrow { display: grid; grid-template-columns: 188px 1fr; align-items: center; gap: 18px; padding: 11px 0; }
+  .lrow + .lrow { border-top: var(--rule-soft); }
+  .lname { font-family: var(--font-num); font-size: 12px; color: var(--grey-700); }
+  .lname b { font-family: var(--font-kr); font-weight: 600; font-size: 13px; color: var(--ink); display: block; }
+  .samp { height: 0; }
+</style></head><body>
+<div class="wrap"><div class="lbl">Hairlines &amp; line system</div>
+  <div class="lrow">
+    <div class="lname"><b>Rule</b>--rule · 1px ink</div>
+    <div style="border-top: var(--rule);"></div>
+  </div>
+  <div class="lrow">
+    <div class="lname"><b>Soft edge</b>--rule-soft · 1px grey-200</div>
+    <div style="border-top: var(--rule-soft);"></div>
+  </div>
+  <div class="lrow">
+    <div class="lname"><b>On dark</b>--line-on-dark</div>
+    <div style="background:var(--ink); padding:9px 12px;"><div style="border-top:var(--line-w) solid var(--line-on-dark);"></div></div>
+  </div>
+  <div class="lrow">
+    <div class="lname"><b>Structural dashed</b>2px dashed · --line-mid</div>
+    <div style="border-top: var(--line-w-mid) dashed var(--line-mid);"></div>
+  </div>
+  <div class="lrow">
+    <div class="lname"><b>Chart grid</b>--line-grid / -strong</div>
+    <div style="display:flex; gap:10px; align-items:center;"><div style="flex:1;border-top:1.5px dashed var(--line-grid);"></div><div style="flex:1;border-top:2.5px dashed var(--line-grid-strong);"></div></div>
+  </div>
+  <div class="lrow">
+    <div class="lname"><b>Accent ring</b>--line-w-ring · 4px</div>
+    <div style="display:flex; gap:14px; align-items:center;"><span style="width:20px;height:20px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 var(--line-w-ring) var(--yellow);"></span><span style="width:18px;height:18px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 var(--line-w-ring) var(--mint-200);"></span></div>
+  </div>
+</div></body></html>

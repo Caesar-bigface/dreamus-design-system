@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- @dsCard group="4 · Components" name="Column accent bars" subtitle="1px line per column · bar fills full width" viewport="700x190" --><html lang="ko"><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<link rel="stylesheet" href="_card.css"/>
+<title>Column accent bars</title>
+<style>
+  body { background: var(--dove); }
+  .cab { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
+  .cab__col { position: relative; border-left: 1px solid var(--ink); padding: 4px 16px 22px; min-height: 132px; }
+  .cab__h { font-family: var(--font-kr); font-weight: 700; font-size: 21px; margin: 0 0 8px; }
+  .cab__b { font-family: var(--font-kr); font-weight: 400; font-size: 12px; line-height: 1.45; color: var(--grey-700); }
+  .cab__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; }
+</style></head><body>
+<div class="wrap"><div class="lbl">Column accent bars</div>
+<div class="cab">
+  <div class="cab__col"><h3 class="cab__h">기획하기</h3><p class="cab__b">데이터 기반의 IP 타겟팅 및 상품 라인업 설계를 통해 기획 단계부터 참여합니다.</p><div class="cab__bar" style="background:var(--mint);"></div></div>
+  <div class="cab__col"><h3 class="cab__h">제작과정</h3><p class="cab__b">아티스트 IP의 결을 살린 콘텐츠와 굿즈를 기획·제작해 밀도를 높입니다.</p><div class="cab__bar" style="background:var(--lilac);"></div></div>
+  <div class="cab__col"><h3 class="cab__h">유통/물류</h3><p class="cab__b">국내외 주요 플랫폼과 매장으로 음원·음반을 안정적으로 공급합니다.</p><div class="cab__bar" style="background:var(--yellow);"></div></div>
+  <div class="cab__col"><h3 class="cab__h">판매</h3><p class="cab__b">온·오프라인 채널을 유기적으로 연결해 구매 전환을 이끌어냅니다.</p><div class="cab__bar" style="background:var(--paper);"></div></div>
+</div>
+<div class="cap">Each column carries a <strong>1px ink line at its front</strong> (incl. the first). The accent bar is pinned to the bottom and <strong>fills the full column width</strong>. Columns are contiguous (no gutter); 4th bar is neutral (white).</div></div></body></html>

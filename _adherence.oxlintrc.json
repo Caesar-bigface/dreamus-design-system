@@ -1,0 +1,231 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "slides/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Pretendard|Instrument Sans))/i]",
+        "message": "Font not provided by the design system. Available: Pretendard, Instrument Sans."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [
+      "--accent",
+      "--col-w",
+      "--content-bottom",
+      "--content-top",
+      "--cv-accent",
+      "--dove",
+      "--fg-1",
+      "--fg-2",
+      "--fg-on-dark",
+      "--font-kr",
+      "--font-num",
+      "--footer-h",
+      "--grey-100",
+      "--grey-200",
+      "--grey-300",
+      "--grey-50",
+      "--grey-500",
+      "--grey-700",
+      "--grey-800",
+      "--grey-900",
+      "--grid-cols",
+      "--gutter",
+      "--hairline",
+      "--hairline-on-dark",
+      "--ink",
+      "--lh-body",
+      "--lh-display",
+      "--lh-head",
+      "--lh-tight",
+      "--lilac",
+      "--lilac-100",
+      "--lilac-200",
+      "--lilac-50",
+      "--lilac-500",
+      "--lilac-600",
+      "--lilac-700",
+      "--line-grid",
+      "--line-grid-strong",
+      "--line-ink",
+      "--line-mid",
+      "--line-on-dark",
+      "--line-soft",
+      "--line-w",
+      "--line-w-mid",
+      "--line-w-ring",
+      "--margin-x",
+      "--mint",
+      "--mint-100",
+      "--mint-200",
+      "--mint-50",
+      "--mint-500",
+      "--mint-700",
+      "--paper",
+      "--r-bar",
+      "--r-block",
+      "--r-circle",
+      "--r-pill",
+      "--radius",
+      "--rule",
+      "--rule-soft",
+      "--slide-h",
+      "--slide-w",
+      "--t-body-24",
+      "--t-body-26",
+      "--t-body-28",
+      "--t-body-30",
+      "--t-display-100",
+      "--t-display-120",
+      "--t-display-60",
+      "--t-display-80",
+      "--t-h-34",
+      "--t-h-38",
+      "--t-h-42",
+      "--t-sub-24",
+      "--t-sub-26",
+      "--t-sub-28",
+      "--t-sub-30",
+      "--t-title-64",
+      "--t-title-88",
+      "--yellow",
+      "--yellow-300",
+      "--yellow-50",
+      "--yellow-500",
+      "--yellow-700"
+    ],
+    "tokenKinds": {
+      "--font-kr": "font",
+      "--font-num": "font",
+      "--lilac-50": "color",
+      "--lilac-200": "color",
+      "--lilac": "color",
+      "--lilac-500": "color",
+      "--lilac-700": "color",
+      "--lilac-100": "color",
+      "--lilac-600": "color",
+      "--mint-50": "color",
+      "--mint-200": "color",
+      "--mint": "color",
+      "--mint-500": "color",
+      "--mint-700": "color",
+      "--mint-100": "color",
+      "--yellow-50": "color",
+      "--yellow": "color",
+      "--yellow-300": "color",
+      "--yellow-500": "color",
+      "--yellow-700": "color",
+      "--paper": "color",
+      "--grey-50": "color",
+      "--dove": "color",
+      "--grey-100": "color",
+      "--grey-200": "color",
+      "--grey-300": "color",
+      "--grey-500": "color",
+      "--grey-700": "color",
+      "--grey-800": "color",
+      "--ink": "color",
+      "--grey-900": "color",
+      "--fg-1": "color",
+      "--fg-2": "color",
+      "--fg-on-dark": "color",
+      "--accent": "color",
+      "--hairline": "color",
+      "--hairline-on-dark": "color",
+      "--line-w": "spacing",
+      "--line-w-mid": "spacing",
+      "--line-w-ring": "spacing",
+      "--line-ink": "color",
+      "--line-soft": "color",
+      "--line-mid": "color",
+      "--line-on-dark": "color",
+      "--line-grid": "color",
+      "--line-grid-strong": "color",
+      "--rule": "color",
+      "--rule-soft": "color",
+      "--t-display-120": "spacing",
+      "--t-display-100": "spacing",
+      "--t-display-80": "spacing",
+      "--t-display-60": "spacing",
+      "--t-title-88": "spacing",
+      "--t-title-64": "spacing",
+      "--t-h-42": "spacing",
+      "--t-h-38": "spacing",
+      "--t-h-34": "spacing",
+      "--t-sub-30": "spacing",
+      "--t-sub-28": "spacing",
+      "--t-sub-26": "spacing",
+      "--t-sub-24": "spacing",
+      "--t-body-30": "spacing",
+      "--t-body-28": "spacing",
+      "--t-body-26": "spacing",
+      "--t-body-24": "spacing",
+      "--lh-display": "font",
+      "--lh-tight": "font",
+      "--lh-head": "font",
+      "--lh-body": "font",
+      "--slide-w": "spacing",
+      "--slide-h": "spacing",
+      "--margin-x": "spacing",
+      "--content-top": "spacing",
+      "--content-bottom": "spacing",
+      "--grid-cols": "other",
+      "--col-w": "spacing",
+      "--gutter": "spacing",
+      "--footer-h": "spacing",
+      "--radius": "radius",
+      "--r-bar": "spacing",
+      "--r-block": "spacing",
+      "--r-pill": "spacing",
+      "--r-circle": "spacing",
+      "--cv-accent": "color"
+    },
+    "fontFamilies": [
+      "Instrument Sans",
+      "Pretendard"
+    ]
+  }
+}

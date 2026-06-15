@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreamus slide — Agenda · A</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="slide.css" />
+</head>
+<body>
+<div class="dm-stage">
+  <div class="slide is-dove" data-screen-label="Agenda A">
+        <div class="ag-a">
+          <h1 class="agenda__title anim">AGENDA</h1>
+          <div class="ag-a__list anim-2">
+            <div class="ag-a__row"><span class="ag-a__no">1</span><span class="ag-a__label">음원/음반 유통 사업</span></div>
+            <div class="ag-a__row"><span class="ag-a__no">2</span><span class="ag-a__label">FLO DSP 사업</span></div>
+            <div class="ag-a__row"><span class="ag-a__no">3</span><span class="ag-a__label">팬덤 사업</span></div>
+            <div class="ag-a__row"><span class="ag-a__no">4</span><span class="ag-a__label">공연 사업</span></div>
+            <div class="ag-a__row"><span class="ag-a__no">5</span><span class="ag-a__label">제휴</span></div>
+          </div>
+        </div>
+        <div class="dm-footer dm-footer--plain">
+          <div class="dm-footer__rule"></div>
+          <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+          <div class="dm-footer__page">01</div>
+        </div>
+      </div>
+</div>
+<script>
+  (function () {
+    const stage = document.querySelector('.dm-stage');
+    const slide = stage.querySelector('.slide');
+    function fit() {
+      const s = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080);
+      slide.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+    }
+    new ResizeObserver(fit).observe(stage); fit();
+  })();
+</script>
+</body>
+</html>

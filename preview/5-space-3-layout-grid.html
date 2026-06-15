@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- @dsCard group="5 · Spacing" name="Layout grid" subtitle="60 margin · 6 col · top 60 / bottom 40-above-footer" viewport="700x260" --><html lang="ko"><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<link rel="stylesheet" href="_card.css"/>
+<title>Layout grid</title></head><body>
+<div class="wrap"><div class="lbl">Layout grid · 1920 × 1080</div>
+<div style="position:relative; width:100%; aspect-ratio:1920/1080; background:var(--dove); border:1px solid rgba(0,0,0,.12); overflow:hidden;">
+  <!-- 6 columns at 60px margin, 30px gutter -->
+  <div style="position:absolute; inset:0; padding:0 3.125%; display:grid; grid-template-columns:repeat(6,1fr); column-gap:1.5625%;">
+    <div style="background:var(--lilac); opacity:.4;"></div>
+    <div style="background:var(--lilac); opacity:.4;"></div>
+    <div style="background:var(--lilac); opacity:.4;"></div>
+    <div style="background:var(--lilac); opacity:.4;"></div>
+    <div style="background:var(--lilac); opacity:.4;"></div>
+    <div style="background:var(--lilac); opacity:.4;"></div>
+  </div>
+  <!-- content top margin guide (y=60/1080 = 5.56%) -->
+  <div style="position:absolute; left:3.125%; right:3.125%; top:5.56%; height:2px; background:var(--mint-500);"></div>
+  <!-- content bottom guide: 40px above footer rule → y=960/1080 = 88.9% -->
+  <div style="position:absolute; left:3.125%; right:3.125%; top:88.9%; height:2px; background:var(--mint-500);"></div>
+  <!-- footer rule at y=1000/1080 = 92.6% -->
+  <div style="position:absolute; left:3.125%; right:3.125%; top:92.6%; height:1px; background:var(--ink);"></div>
+</div>
+<div class="cap">Margin <strong>60px</strong> · <strong>6 col</strong> × 275 · gutter <strong>30px</strong>. Content top margin <strong>60px</strong>; content bottom stops <strong>40px above the footer rule</strong> (y=960). Footer rule at y=1000 (mint = content bounds, black = footer rule).</div></div></body></html>

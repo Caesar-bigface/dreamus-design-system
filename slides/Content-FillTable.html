@@ -1,0 +1,59 @@
+<!-- @dsCard group="6 · Content" name="Fill table" subtitle="capsule cards, multi-line OK" viewport="1280x720" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreamus slide — Content · FillTable</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="slide.css" />
+</head>
+<body>
+<div class="dm-stage">
+  <div class="slide is-dove" data-screen-label="Content FillTable">
+      <div class="c-head">
+        <h2 class="c-title anim">음악 IP 생애 가치 상승을 위한 얼라이언스 협력</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="ftable anim-3">
+          <div class="ftable__row ftable__row--head" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell">타이틀</div>
+            <div class="ftable__cell">상세 내용</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell ftable__cell--cat ftable__cell--center">내용 입력</div>
+            <div class="ftable__cell">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell ftable__cell--cat ftable__cell--center ftable__cell--sel">내용 입력</div>
+            <div class="ftable__cell ftable__cell--sel">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell ftable__cell--cat ftable__cell--center">내용 입력</div>
+            <div class="ftable__cell">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다. 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다. 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell ftable__cell--cat ftable__cell--center">내용 입력</div>
+            <div class="ftable__cell">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</div>
+          </div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">22</div>
+      </div>
+    </div>
+</div>
+<script>
+  (function () {
+    const stage = document.querySelector('.dm-stage');
+    const slide = stage.querySelector('.slide');
+    function fit() { const s = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080); slide.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+    new ResizeObserver(fit).observe(stage); fit();
+  })();
+</script>
+</body>
+</html>

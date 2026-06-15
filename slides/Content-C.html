@@ -1,0 +1,54 @@
+<!-- @dsCard group="6 · Content" name="Donut chart" subtitle="C layout · accent / mono ring" viewport="1280x720" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreamus slide — Content · C</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="slide.css" />
+</head>
+<body>
+<div class="dm-stage">
+  <div class="slide is-dove" data-screen-label="Content C">
+        <div class="c-head--24">
+          <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+          <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+        </div>
+        <div class="c-legend anim-2">
+          <div class="legend__item"><span class="legend__dot fill-lilac"></span>음반 유통 사업</div>
+          <div class="legend__item"><span class="legend__dot fill-mint"></span>음반 유통 사업</div>
+          <div class="legend__item"><span class="legend__dot fill-yellow"></span>음반 유통 사업</div>
+          <div class="legend__item"><span class="legend__dot" style="background:var(--grey-200);"></span>음반 유통 사업</div>
+        </div>
+        <div class="c-area--24 anim-3">
+          <div class="chart-donut">
+            <div class="chart-donut__ring" style="background:conic-gradient(from 0deg, var(--grey-200) 0 8%, transparent 8% 33%, var(--lilac) 33% 72%, var(--mint) 72% 88%, var(--yellow) 88% 96%, var(--grey-200) 96% 100%);">
+              <span class="chart-donut__lbl" style="left:59%; top:15%;">10%</span>
+              <span class="chart-donut__lbl" style="left:32%; top:18%;">20%</span>
+              <span class="chart-donut__lbl" style="left:15%; top:39%;">40%</span>
+              <span class="chart-donut__lbl" style="left:44%; top:86%;">70%</span>
+            </div>
+          </div>
+        </div>
+        <div class="dm-footer">
+          <div class="dm-footer__rule"></div>
+          <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+          <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+          <div class="dm-footer__page">05</div>
+        </div>
+      </div>
+</div>
+<script>
+  (function () {
+    const stage = document.querySelector('.dm-stage');
+    const slide = stage.querySelector('.slide');
+    function fit() {
+      const s = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080);
+      slide.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+    }
+    new ResizeObserver(fit).observe(stage); fit();
+  })();
+</script>
+</body>
+</html>

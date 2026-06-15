@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreamus slide — Value Chain</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="slide.css" />
+</head>
+<body>
+<div class="dm-stage">
+    <div class="slide is-dove" data-screen-label="Value Chain">
+      <div class="c-head">
+        <h2 class="c-title anim">음악 IP 생애 가치 상승을 위한 얼라이언스 협력</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="hub anim-3">
+          <svg class="hub__ring" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="250"/><g transform="translate(447.3 94.2) rotate(42.0)"><path d="M 0 -11 L 20 0 L 0 11 Z" fill="var(--mint-500)"/></g><g transform="translate(194.5 514.9) rotate(-160.0)"><path d="M 0 -11 L 20 0 L 0 11 Z" fill="var(--mint-500)"/></g></svg>
+          <div class="hub__center"><div class="hub__core">IP</div></div>
+        <div class="hub__pill" style="left:32.6%; top:13.8%;">멤버십·커뮤니티</div>
+        <div class="hub__pill" style="left:67.4%; top:13.8%;">콘텐츠</div>
+        <div class="hub__pill" style="left:86.9%; top:46.4%;">팝업·이벤트</div>
+        <div class="hub__pill" style="left:69.6%; top:84.8%;">글로벌 물류 풀필먼트</div>
+        <div class="hub__pill" style="left:31.5%; top:85.5%;">MD·굿즈</div>
+        <div class="hub__pill" style="left:13.0%; top:48.6%;">마케팅·프로모션</div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">19</div>
+      </div>
+    </div>
+</div>
+<script>
+  (function () {
+    const stage = document.querySelector('.dm-stage');
+    const slide = stage.querySelector('.slide');
+    function fit() { const s = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080); slide.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+    new ResizeObserver(fit).observe(stage); fit();
+  })();
+</script>
+</body>
+</html>

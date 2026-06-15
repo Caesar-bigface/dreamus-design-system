@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreamus — Document Style</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="slide.css" />
+<style>
+  html, body { margin: 0; background: var(--ink); }
+  deck-stage:not(:defined) { visibility: hidden; }
+  /* entrance: title fades up only on the active slide */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-deck-active] .anim { animation: dm-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    [data-deck-active] .anim-2 { animation: dm-rise .55s .08s cubic-bezier(.2,.7,.2,1) both; }
+    [data-deck-active] .anim-3 { animation: dm-rise .55s .16s cubic-bezier(.2,.7,.2,1) both; }
+  }
+  @keyframes dm-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- 01 · COVER-FRONT (theme A · lilac) — slogan baked into art -->
+  <section data-label="Cover-front · A">
+    <div class="slide is-black cover cover-front theme-a" data-screen-label="Cover Front A">
+      <img class="slide__bg" src="../assets/bg_Cover-A.png" alt="Music to Fandom, Fandom to Business" />
+      <div class="cf__doctype anim">Introduce Our Company</div>
+      <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+    </div>
+  </section>
+
+  <!-- 02 · COVER-INNER (theme A · lilac) — blurred dark image + live text -->
+  <section data-label="Cover-inner · A">
+    <div class="slide is-black cover cover-inner theme-a" data-screen-label="Cover Inner A">
+      <img class="slide__bg" src="../assets/bg_EOD-A.png" alt="" />
+      <div class="cover-inner__scrim"></div>
+      <h1 class="ci__title anim">아티스트 성장을 위한<br /><span class="latin">Activation</span> 전략</h1>
+      <div class="ci__chip anim-2">Shift POV</div>
+      <p class="ci__pov anim-2">단순 노출 중심의 일방향 홍보를 넘어, 온·오프라인 경험을 유기적으로 연결하여<br />팬덤의 자발적 구매 전환을 이끌어냅니다.</p>
+      <div class="ci__date anim-3">2026.06.01_ @Dream/김드림_Creative</div>
+      <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+    </div>
+  </section>
+
+  <!-- 03 · COVER-FRONT (theme B · mint) -->
+  <section data-label="Cover-front · B">
+    <div class="slide is-black cover cover-front theme-b" data-screen-label="Cover Front B">
+      <img class="slide__bg" src="../assets/bg_Cover-B.png" alt="Music to Fandom, Fandom to Business" />
+      <div class="cf__doctype anim">Tour Proposal</div>
+      <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+    </div>
+  </section>
+
+  <!-- 04 · COVER-INNER (theme B · mint) -->
+  <section data-label="Cover-inner · B">
+    <div class="slide is-black cover cover-inner theme-b" data-screen-label="Cover Inner B">
+      <img class="slide__bg" src="../assets/bg_EOD-B.png" alt="" />
+      <div class="cover-inner__scrim"></div>
+      <h1 class="ci__title anim">OOOO 아티스트<br />2026 투어 로드맵</h1>
+      <div class="ci__chip anim-2">Shift POV</div>
+      <p class="ci__pov anim-2">관성적인 도시 순회에서 벗어나, 글로벌 스트리밍 데이터를 기반으로<br />팬덤 밀집 지역을 정밀 타겟팅해 투자 대비 수익을 확정합니다.</p>
+      <div class="ci__date anim-3">2026.06.01_ @Dream/김드림_Creative</div>
+      <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+    </div>
+  </section>
+
+  <!-- 05 · COVER-FRONT (theme C · yellow) -->
+  <section data-label="Cover-front · C">
+    <div class="slide is-black cover cover-front theme-c" data-screen-label="Cover Front C">
+      <img class="slide__bg" src="../assets/bg_Cover-C.png" alt="Music to Fandom, Fandom to Business" />
+      <div class="cf__doctype anim">Service Guide</div>
+      <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+    </div>
+  </section>
+
+  <!-- 06 · COVER-INNER (theme C · yellow) -->
+  <section data-label="Cover-inner · C">
+    <div class="slide is-black cover cover-inner theme-c" data-screen-label="Cover Inner C">
+      <img class="slide__bg" src="../assets/bg_EOD-C.png" alt="" />
+      <div class="cover-inner__scrim"></div>
+      <h1 class="ci__title anim">리스너를 팬으로,<br />플랫폼 <span class="latin">Growth</span> 전략</h1>
+      <div class="ci__chip anim-2">Shift POV</div>
+      <p class="ci__pov anim-2">단순 재생 지표를 넘어, 청취 데이터로 팬 여정을 설계해<br />플랫폼 안에서 지속 가능한 관계를 만듭니다.</p>
+      <div class="ci__date anim-3">2026.06.01_ @Dream/김드림_Creative</div>
+      <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+    </div>
+  </section>
+
+  <!-- AGENDA · Type A (≤5) -->
+  <section data-label="Agenda · A">
+    <div class="slide is-dove" data-screen-label="Agenda A">
+      <div class="ag-a">
+        <h1 class="agenda__title anim">AGENDA</h1>
+        <div class="ag-a__list anim-2">
+          <div class="ag-a__row"><span class="ag-a__no">1</span><span class="ag-a__label">음원/음반 유통 사업</span></div>
+          <div class="ag-a__row"><span class="ag-a__no">2</span><span class="ag-a__label">FLO DSP 사업</span></div>
+          <div class="ag-a__row"><span class="ag-a__no">3</span><span class="ag-a__label">팬덤 사업</span></div>
+          <div class="ag-a__row"><span class="ag-a__no">4</span><span class="ag-a__label">공연 사업</span></div>
+          <div class="ag-a__row"><span class="ag-a__no">5</span><span class="ag-a__label">제휴</span></div>
+        </div>
+      </div>
+      <div class="dm-footer dm-footer--plain">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__page">01</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDA · Type B (6–8) -->
+  <section data-label="Agenda · B">
+    <div class="slide is-dove" data-screen-label="Agenda B">
+      <h1 class="agenda__title anim" style="position:absolute; left:60px; top:60px;">AGENDA</h1>
+      <div class="ag-b anim-2">
+        <div class="ag-item"><span class="ag-item__no">01</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        <div class="ag-item"><span class="ag-item__no">02</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        <div class="ag-item"><span class="ag-item__no">03</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        <div class="ag-item"><span class="ag-item__no">04</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        <div class="ag-item"><span class="ag-item__no">05</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        <div class="ag-item"><span class="ag-item__no">06</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        <div class="ag-item"><span class="ag-item__no">07</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        <div class="ag-item"><span class="ag-item__no">08</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+      </div>
+      <div class="dm-footer dm-footer--plain">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__page">01</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDA · Type C (9–16) -->
+  <section data-label="Agenda · C">
+    <div class="slide is-dove" data-screen-label="Agenda C">
+      <h1 class="agenda__title anim" style="position:absolute; left:60px; top:60px;">AGENDA</h1>
+      <div class="ag-c anim-2">
+        <div class="ag-c__col">
+          <div class="ag-item"><span class="ag-item__no">01</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">02</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">03</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">04</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">05</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">06</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">07</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">08</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        </div>
+        <div class="ag-c__col">
+          <div class="ag-item"><span class="ag-item__no">09</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">10</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">11</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">12</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">13</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">14</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">15</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">16</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        </div>
+      </div>
+      <div class="dm-footer dm-footer--plain">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__page">01</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · SECTION DIVIDER -->
+  <section data-label="Section">
+    <div class="slide is-lilac" data-screen-label="Section Divider">
+      <h1 class="sec__title anim">우리는<br />음악의 잠재력을<br />세상의 가치로<br />만듭니다</h1>
+      <div class="sec__bignum anim-2">01</div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__page">01</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION DIVIDER · 02 (mint) -->
+  <section data-label="Section 02">
+    <div class="slide is-mint" data-screen-label="Section Divider 02">
+      <h1 class="sec__title anim">팬덤의 시간을<br />브랜드의 자산으로<br />전환합니다</h1>
+      <div class="sec__bignum anim-2">02</div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__page">02</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION DIVIDER · 03 (yellow) -->
+  <section data-label="Section 03">
+    <div class="slide is-yellow" data-screen-label="Section Divider 03">
+      <h1 class="sec__title anim">플랫폼 위에서<br />관계를 설계하고<br />지속시킵니다</h1>
+      <div class="sec__bignum anim-2">03</div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__page">03</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · A (full 6-col, sample component = timeline) -->
+  <section data-label="Content · A">
+    <div class="slide is-dove" data-screen-label="Content A">
+      <div class="c-head">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="tl anim-3">
+          <div class="tl__axis"><i style="flex-basis:22%;background:var(--mint)"></i><i style="flex-basis:42%;background:var(--lilac)"></i><i style="flex-basis:36%;background:var(--yellow)"></i></div>
+            <div class="tlc" style="left:0%">
+              <div class="tlc__year" style="left:0; transform:none;">창업</div>
+              <div class="tlc__tick"></div>
+              <div class="tlc__node"></div>
+              <div class="tlc__stalk" style="height:287px"></div>
+              <div class="tle" style="top:150px"><span class="tle__dot tle__dot--ring"></span><h4 class="tle__h">음악 사업 시작</h4></div>
+              <div class="tle" style="top:275px"><span class="tle__dot"></span><h4 class="tle__h">1943년</h4><p class="tle__b">최초의 신경망<br />이론 등장</p></div>
+              <div class="tle" style="top:400px"><span class="tle__dot"></span><h4 class="tle__h">1943년</h4><p class="tle__b">최초의 신경망<br />이론 등장</p></div>
+            </div>
+            <div class="tlc" style="left:11%">
+              <div class="tlc__year">2019</div>
+              <div class="tlc__tick"></div>
+            </div>
+            <div class="tlc" style="left:22%">
+              <div class="tlc__year">2020</div>
+              <div class="tlc__tick"></div>
+              <div class="tlc__node"></div>
+              <div class="tlc__stalk" style="height:162px"></div>
+              <div class="tle" style="top:150px"><span class="tle__dot tle__dot--ring"></span><h4 class="tle__h">음악 사업 시작</h4></div>
+              <div class="tle" style="top:275px"><span class="tle__dot"></span><h4 class="tle__h">1943년</h4><p class="tle__b">최초의 신경망<br />이론 등장</p></div>
+            </div>
+            <div class="tlc" style="left:33%">
+              <div class="tlc__year">2021년</div>
+              <div class="tlc__tick"></div>
+            </div>
+            <div class="tlc" style="left:44%">
+              <div class="tlc__year">2022</div>
+              <div class="tlc__tick"></div>
+              <div class="tlc__node"></div>
+              <div class="tlc__stalk" style="height:187px"></div>
+              <div class="tle" style="top:300px"><span class="tle__dot"></span><h4 class="tle__h">1943년</h4><p class="tle__b">최초의 신경망<br />이론 등장</p></div>
+            </div>
+            <div class="tlc" style="left:55%">
+              <div class="tlc__year">2023</div>
+              <div class="tlc__tick"></div>
+            </div>
+            <div class="tlc" style="left:66%">
+              <div class="tlc__year">2024</div>
+              <div class="tlc__tick"></div>
+              <div class="tlc__node"></div>
+              <div class="tlc__stalk" style="height:287px"></div>
+              <div class="tle" style="top:150px"><span class="tle__dot tle__dot--ring"></span><h4 class="tle__h">음악 사업 시작</h4></div>
+              <div class="tle" style="top:275px"><span class="tle__dot"></span><h4 class="tle__h">1943년</h4><p class="tle__b">최초의 신경망<br />이론 등장</p></div>
+              <div class="tle" style="top:400px"><span class="tle__dot"></span><h4 class="tle__h">1943년</h4><p class="tle__b">최초의 신경망<br />이론 등장</p></div>
+            </div>
+            <div class="tlc" style="left:77%">
+              <div class="tlc__year">2025</div>
+              <div class="tlc__tick"></div>
+            </div>
+            <div class="tlc" style="left:86%">
+              <div class="tlc__year">2026</div>
+              <div class="tlc__tick"></div>
+              <div class="tlc__node"></div>
+              <div class="tlc__stalk" style="height:162px"></div>
+              <div class="tle" style="top:275px"><span class="tle__dot"></span><h4 class="tle__h">1943년</h4><p class="tle__b">최초의 신경망<br />이론 등장</p></div>
+            </div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">03</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · B (3:3 — title left, lead right, content area below) -->
+  <section data-label="Content · B">
+    <div class="slide is-dove" data-screen-label="Content B">
+      <div class="c-head--split">
+        <h2 class="c-title anim">우리는 음악의 잠재력을<br />세상의 가치로 만듭니다</h2>
+        <div class="c-lead c-lead--top anim-2">
+          <p style="margin:0;">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+          <p style="margin:14px 0 0;">아티스트 IP의 결을 살린 콘텐츠와 굿즈로 팬 경험의 밀도를 높이고, 온·오프라인 채널을 유기적으로 연결합니다.</p>
+        </div>
+      </div>
+      <div class="c-area" style="top:330px;">
+        <div class="c-split2 anim-3">
+          <img src="../assets/bg_Cover-A.png" alt="" />
+          <img src="../assets/bg_Cover-C.png" alt="" />
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">04</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · C (2:4 — title+lead left, content right) -->
+  <section data-label="Content · C">
+    <div class="slide is-dove" data-screen-label="Content C">
+      <div class="c-head--24">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-legend anim-2">
+        <div class="legend__item"><span class="legend__dot fill-lilac"></span>음반 유통 사업</div>
+        <div class="legend__item"><span class="legend__dot fill-mint"></span>음반 유통 사업</div>
+        <div class="legend__item"><span class="legend__dot fill-yellow"></span>음반 유통 사업</div>
+        <div class="legend__item"><span class="legend__dot" style="background:var(--grey-200);"></span>음반 유통 사업</div>
+      </div>
+      <div class="c-area--24 anim-3">
+        <div class="chart-donut">
+          <div class="chart-donut__ring" style="background:conic-gradient(from 0deg, var(--grey-200) 0 8%, transparent 8% 33%, var(--lilac) 33% 72%, var(--mint) 72% 88%, var(--yellow) 88% 96%, var(--grey-200) 96% 100%);">
+            <span class="chart-donut__lbl" style="left:59%; top:15%;">10%</span>
+            <span class="chart-donut__lbl" style="left:32%; top:18%;">20%</span>
+            <span class="chart-donut__lbl" style="left:15%; top:39%;">40%</span>
+            <span class="chart-donut__lbl" style="left:44%; top:86%;">70%</span>
+          </div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">05</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Roadmap (B-head 3:3 + full-width gantt example) -->
+  <section data-label="Content · Roadmap">
+    <div class="slide is-dove" data-screen-label="Content Roadmap">
+      <div class="c-head--split">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead c-lead--top anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area" style="top:330px;">
+        <div class="gantt anim-3">
+          <div class="gantt__grid" style="left:0%;"></div>
+          <div class="gantt__grid" style="left:25%;"></div>
+          <div class="gantt__grid" style="left:50%;"></div>
+          <div class="gantt__grid" style="left:75%;"></div>
+          <div class="gantt__grid" style="left:100%;"></div>
+          <div class="gantt__wk" style="left:0%;">1 week</div>
+          <div class="gantt__wk" style="left:25%; transform:translateX(-50%);">2 week</div>
+          <div class="gantt__wk" style="left:50%; transform:translateX(-50%);">3 week</div>
+          <div class="gantt__wk" style="left:75%; transform:translateX(-50%);">4 week</div>
+          <div class="gantt__wk" style="left:100%; transform:translateX(-100%);">5 week</div>
+          <div class="gantt__bar" style="top:30px;  left:0%;   width:21%; background:var(--mint);">기획하기</div>
+          <div class="gantt__bar" style="top:30px;  left:25%;  width:21%; background:var(--lilac);">제작과정</div>
+          <div class="gantt__bar" style="top:138px; left:35%;  width:15%; background:var(--mint);">유통</div>
+          <div class="gantt__bar" style="top:138px; left:50%;  width:21%; background:var(--yellow);">물류</div>
+          <div class="gantt__bar gantt__bar--white" style="top:246px; left:46%; width:19%;">판매</div>
+          <div class="gantt__bar" style="top:246px; left:65%;  width:22%; background:var(--lilac);">사후관리</div>
+          <div class="gantt__bar" style="top:354px; left:62%;  width:38%; background:var(--yellow);">판매</div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">06</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Bar (2:4 horizontal bars) -->
+  <section data-label="Content · Bar 2:4">
+    <div class="slide is-dove" data-screen-label="Content Bar 24">
+      <div class="c-head--24">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-r4">
+        <div class="hbars anim-3">
+          <div class="hbar" style="background:var(--mint-50);"><div class="hbar__fill" style="width:40%; background:var(--mint);"><span class="hbar__pct">40%</span></div><span class="hbar__year">2024</span></div>
+          <div class="hbar" style="background:var(--lilac-50);"><div class="hbar__fill" style="width:56%; background:var(--lilac);"><span class="hbar__pct">56%</span></div><span class="hbar__year">2025</span></div>
+          <div class="hbar" style="background:var(--yellow-50);"><div class="hbar__fill" style="width:70%; background:var(--yellow);"><span class="hbar__pct">70%</span></div><span class="hbar__year">2026</span></div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">07</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Bar (3:3 full-width horizontal bars) -->
+  <section data-label="Content · Bar 3:3">
+    <div class="slide is-dove" data-screen-label="Content Bar 33">
+      <div class="c-head--split">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead c-lead--top anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area" style="top:330px;">
+        <div class="hbars anim-3">
+          <div class="hbar" style="background:var(--mint-50);"><div class="hbar__fill" style="width:60%; background:var(--mint);"><span class="hbar__pct">60%</span></div><span class="hbar__year hbar__year--mid">2024</span><span class="hbar__cat">음반 프로모션 (Offline)</span></div>
+          <div class="hbar" style="background:var(--lilac-50);"><div class="hbar__fill" style="width:70%; background:var(--lilac);"><span class="hbar__pct">70%</span></div><span class="hbar__year hbar__year--mid">2024</span><span class="hbar__cat">음반 프로모션 (Offline)</span></div>
+          <div class="hbar" style="background:var(--yellow-50);"><div class="hbar__fill" style="width:65%; background:var(--yellow);"><span class="hbar__pct">65%</span></div><span class="hbar__year hbar__year--mid">2024</span><span class="hbar__cat">음반 프로모션 (Offline)</span></div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">08</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Column (vertical bars, full width) -->
+  <section data-label="Content · Column">
+    <div class="slide is-dove" data-screen-label="Content Column">
+      <div class="c-head--split">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead c-lead--top anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area" style="top:330px;">
+        <div class="cols anim-3">
+          <div class="col-bar" style="background:var(--mint-50);"><div class="col-bar__fill" style="height:90%; background:var(--mint);"><span class="col-bar__pct">90%</span><span class="col-bar__cat">음반 프로모션</span></div></div>
+          <div class="col-bar" style="background:var(--lilac-50);"><div class="col-bar__fill" style="height:60%; background:var(--lilac);"><span class="col-bar__pct">60%</span><span class="col-bar__cat">음반 프로모션</span></div></div>
+          <div class="col-bar" style="background:var(--grey-100);"><div class="col-bar__fill" style="height:100%; background:var(--paper); box-shadow:inset 0 0 0 1px var(--grey-200);"><span class="col-bar__pct">100%</span><span class="col-bar__cat">음반 프로모션</span></div></div>
+          <div class="col-bar" style="background:var(--yellow-50);"><div class="col-bar__fill" style="height:56%; background:var(--yellow);"><span class="col-bar__pct">56%</span><span class="col-bar__cat">음반 프로모션</span></div></div>
+          <div class="col-bar" style="background:var(--mint-50);"><div class="col-bar__fill" style="height:70%; background:var(--mint);"><span class="col-bar__pct">70%</span><span class="col-bar__cat">음반 프로모션</span></div></div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">09</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Stat mosaic (A · full-width head + horizontal mosaic) -->
+  <section data-label="Content · Mosaic A">
+    <div class="slide is-dove" data-screen-label="Content Mosaic A">
+      <div class="c-head">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="mosaic mosaic--h anim-3">
+          <div class="mz mz--s1" style="background:var(--mint);"><span class="mz__cat">음원 프로모션 (DSP/Online)</span><span class="mz__num">721M</span></div>
+          <div class="mz mz--s2" style="background:var(--lilac);"><span class="mz__num">10,000</span><span class="mz__cat">음반 프로모션 (Offline)</span></div>
+          <div class="mz mz--s3 mz--white" style="background:var(--paper);"><span class="mz__num">3112K</span><span class="mz__cat">뉴미디어 프로모션</span></div>
+          <div class="mz mz--s4" style="background:var(--yellow);"><span class="mz__num">4,876</span><span class="mz__cat">뉴미디어 프로모션</span></div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">10</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Stat mosaic (B · 3:3 split head + horizontal mosaic) -->
+  <section data-label="Content · Mosaic B">
+    <div class="slide is-dove" data-screen-label="Content Mosaic B">
+      <div class="c-head--split">
+        <h2 class="c-title anim">우리는 음악의 잠재력을<br />세상의 가치로 만듭니다</h2>
+        <p class="c-lead c-lead--top anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area" style="top:330px;">
+        <div class="mosaic mosaic--h anim-3">
+          <div class="mz mz--s1" style="background:var(--mint);"><span class="mz__cat">음원 프로모션 (DSP/Online)</span><span class="mz__num">721M</span></div>
+          <div class="mz mz--s2" style="background:var(--lilac);"><span class="mz__num">10,000</span><span class="mz__cat">음반 프로모션 (Offline)</span></div>
+          <div class="mz mz--s3 mz--white" style="background:var(--paper);"><span class="mz__num">3112K</span><span class="mz__cat">뉴미디어 프로모션</span></div>
+          <div class="mz mz--s4" style="background:var(--yellow);"><span class="mz__num">4,876</span><span class="mz__cat">뉴미디어 프로모션</span></div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">11</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Stat mosaic (C · 2:4, vertical-first binary split) -->
+  <section data-label="Content · Mosaic C">
+    <div class="slide is-dove" data-screen-label="Content Mosaic C">
+      <div class="c-head--24">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area--24 anim-3">
+        <div class="mosaic mosaic--v">
+          <div class="mz mz--s1" style="background:var(--mint);"><span class="mz__cat">음원 프로모션 (DSP/Online)</span><span class="mz__num">721M</span></div>
+          <div class="mz mz--s2" style="background:var(--lilac);"><span class="mz__num">10,000</span><span class="mz__cat">음반 프로모션 (Offline)</span></div>
+          <div class="mz mz--s3 mz--white" style="background:var(--paper);"><span class="mz__num">3112K</span><span class="mz__cat">뉴미디어 프로모션</span></div>
+          <div class="mz mz--s4" style="background:var(--yellow);"><span class="mz__num">4,876</span><span class="mz__cat">뉴미디어 프로모션</span></div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">12</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Pie chart (accent variant) · C layout -->
+  <section data-label="Content · Pie">
+    <div class="slide is-dove" data-screen-label="Content Pie">
+      <div class="c-head--24">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area--24 anim-3">
+        <div class="chart-pie">
+          <div class="chart-pie__disc" style="background:conic-gradient(var(--grey-200) 0 52%, var(--lilac) 52% 82%, var(--mint) 82% 92%, var(--yellow) 92% 97%, var(--paper) 97% 100%);">
+            <span class="chart-pie__lbl" style="left:24.9%; top:63.8%; font-size:104px;">30%</span>
+            <span class="chart-pie__lbl" style="left:26.1%; top:27.5%; font-size:60px;">10%</span>
+            <span class="chart-pie__lbl" style="left:38.7%; top:18.8%; font-size:40px;">5%</span>
+            <span class="chart-pie__lbl" style="left:46.9%; top:16.9%; font-size:28px;">3%</span>
+          </div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">13</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Pie chart (single-hue / mint variant) · C layout -->
+  <section data-label="Content · Pie Mono">
+    <div class="slide is-dove" data-screen-label="Content Pie Mono">
+      <div class="c-head--24">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area--24 anim-3">
+        <div class="chart-pie">
+          <div class="chart-pie__disc" style="background:conic-gradient(var(--mint-50) 0 52%, var(--mint-700) 52% 82%, var(--mint-500) 82% 92%, var(--mint) 92% 97%, var(--mint-200) 97% 100%);">
+            <span class="chart-pie__lbl" style="left:24.9%; top:63.8%; font-size:104px; color:var(--paper);">30%</span>
+            <span class="chart-pie__lbl" style="left:26.1%; top:27.5%; font-size:60px;">10%</span>
+            <span class="chart-pie__lbl" style="left:38.7%; top:18.8%; font-size:40px;">5%</span>
+            <span class="chart-pie__lbl" style="left:46.9%; top:16.9%; font-size:28px;">3%</span>
+          </div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">14</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Solution cards (2–5 white boxes, accent chip) · B layout -->
+  <section data-label="Content · Cards">
+    <div class="slide is-dove" data-screen-label="Content Cards">
+      <div class="c-head--split">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead c-lead--top anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="s-cards anim-3">
+          <div class="s-card">
+            <span class="s-card__chip" style="background:var(--lilac);">Solution 01</span>
+            <div class="s-card__body">
+              <h3 class="s-card__title">공연·행사 MD</h3>
+              <p class="s-card__desc">온·오프라인 채널 활용한 판매 전략 병행 현장 MD 부스 직접 운영·전문 인력 파견 현장 재고 관리 및 판매 정산 원스톱 처리</p>
+            </div>
+          </div>
+          <div class="s-card">
+            <span class="s-card__chip" style="background:var(--mint);">Solution 02</span>
+            <div class="s-card__body">
+              <h3 class="s-card__title">공연·행사 MD</h3>
+              <p class="s-card__desc">온·오프라인 채널 활용한 판매 전략 병행 현장 MD 부스 직접 운영·전문 인력 파견 현장 재고 관리 및 판매 정산 원스톱 처리</p>
+            </div>
+          </div>
+          <div class="s-card">
+            <span class="s-card__chip" style="background:var(--yellow);">Solution 03</span>
+            <div class="s-card__body">
+              <h3 class="s-card__title">공연·행사 MD</h3>
+              <p class="s-card__desc">온·오프라인 채널 활용한 판매 전략 병행 현장 MD 부스 직접 운영·전문 인력 파견 현장 재고 관리 및 판매 정산 원스톱 처리</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">15</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Solution circles (2–5 accent circles, centered) · B layout -->
+  <section data-label="Content · Circles">
+    <div class="slide is-dove" data-screen-label="Content Circles">
+      <div class="c-head--split">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead c-lead--top anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="s-circles anim-3">
+          <div class="s-circle">
+            <span class="s-circle__label">Solution 01</span>
+            <h3 class="s-circle__title">공연·행사 MD</h3>
+            <p class="s-circle__desc">온·오프라인 채널 활용한 판매 전략 병행 현장 MD 부스 직접 운영</p>
+          </div>
+          <div class="s-circle">
+            <span class="s-circle__label">Solution 02</span>
+            <h3 class="s-circle__title">공연·행사 MD</h3>
+            <p class="s-circle__desc">온·오프라인 채널 활용한 판매 전략 병행 현장 MD 부스 직접 운영</p>
+          </div>
+          <div class="s-circle">
+            <span class="s-circle__label">Solution 03</span>
+            <h3 class="s-circle__title">공연·행사 MD</h3>
+            <p class="s-circle__desc">온·오프라인 채널 활용한 판매 전략 병행 현장 MD 부스 직접 운영</p>
+          </div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">16</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Text bands (2–5 stair-stepped bars) · A layout -->
+  <section data-label="Content · Bands">
+    <div class="slide is-dove" data-screen-label="Content Bands">
+      <div class="c-head">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="t-bands anim-3">
+          <div class="t-band" style="background:var(--mint);"><strong>온·오프라인</strong> 채널 활용한 판매 전략 병행 현장 MD 부스 직접 운영·전문 인력 파견 현장 재고관리 및 판매 정산 원스톱 처리</div>
+          <div class="t-band" style="background:var(--lilac);">온·오프라인 채널 활용한 판매 전략 병행 <strong>현장 MD 부스</strong> 직접 운영·전문 인력 파견 현장 재고관리 및 판매 정산 원스톱 처리</div>
+          <div class="t-band" style="background:var(--yellow);">온·오프라인 채널 활용한 판매 전략 병행 현장 MD 부스 직접 운영·전문 인력 파견 현장 재고관리 및 <strong>판매 정산 원스톱 처리</strong></div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">17</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Trend curve (추이 그래프) · A layout -->
+  <section data-label="Content · Trend">
+    <div class="slide is-dove" data-screen-label="Content Trend">
+      <div class="c-head">
+        <h2 class="c-title anim">음악 IP 생애 가치 상승을 위한 얼라이언스 협력</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="trend anim-3">
+          <svg class="trend__plot" viewBox="0 0 1800 470" width="1800" height="470">
+            <defs>
+              <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--lilac)" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="var(--lilac)" stop-opacity="0.05" />
+              </linearGradient>
+            </defs>
+            <line class="trend__grid" x1="150" y1="0" x2="150" y2="470" />
+            <line class="trend__grid trend__grid--year" x1="300" y1="0" x2="300" y2="470" />
+            <line class="trend__grid" x1="450" y1="0" x2="450" y2="470" />
+            <line class="trend__grid" x1="600" y1="0" x2="600" y2="470" />
+            <line class="trend__grid" x1="750" y1="0" x2="750" y2="470" />
+            <line class="trend__grid" x1="900" y1="0" x2="900" y2="470" />
+            <line class="trend__grid" x1="1050" y1="0" x2="1050" y2="470" />
+            <line class="trend__grid" x1="1200" y1="0" x2="1200" y2="470" />
+            <line class="trend__grid" x1="1350" y1="0" x2="1350" y2="470" />
+            <line class="trend__grid" x1="1500" y1="0" x2="1500" y2="470" />
+            <line class="trend__grid" x1="1650" y1="0" x2="1650" y2="470" />
+            <path d="M 0 135.0 L 75.0 150.0 C 100.0 155.0, 175.0 170.0, 225.0 180.0 C 275.0 190.0, 325.0 197.5, 375.0 210.0 C 425.0 222.5, 475.0 255.0, 525.0 255.0 C 575.0 255.0, 625.0 227.5, 675.0 210.0 C 725.0 192.5, 775.0 169.2, 825.0 150.0 C 875.0 130.8, 925.0 96.7, 975.0 95.0 C 1025.0 93.3, 1075.0 122.5, 1125.0 140.0 C 1175.0 157.5, 1225.0 183.3, 1275.0 200.0 C 1325.0 216.7, 1375.0 239.2, 1425.0 240.0 C 1475.0 240.8, 1525.0 226.7, 1575.0 205.0 C 1625.0 183.3, 1700.0 125.8, 1725.0 110.0 L 1800 53.0 L 1800 470 L 0 470 Z" fill="url(#trendFill)" stroke="none" />
+            <path class="trend__halo" d="M 0 135.0 L 75.0 150.0 C 100.0 155.0, 175.0 170.0, 225.0 180.0 C 275.0 190.0, 325.0 197.5, 375.0 210.0 C 425.0 222.5, 475.0 255.0, 525.0 255.0 C 575.0 255.0, 625.0 227.5, 675.0 210.0 C 725.0 192.5, 775.0 169.2, 825.0 150.0 C 875.0 130.8, 925.0 96.7, 975.0 95.0 C 1025.0 93.3, 1075.0 122.5, 1125.0 140.0 C 1175.0 157.5, 1225.0 183.3, 1275.0 200.0 C 1325.0 216.7, 1375.0 239.2, 1425.0 240.0 C 1475.0 240.8, 1525.0 226.7, 1575.0 205.0 C 1625.0 183.3, 1700.0 125.8, 1725.0 110.0 L 1800 53.0" />
+            <path class="trend__line" d="M 0 135.0 L 75.0 150.0 C 100.0 155.0, 175.0 170.0, 225.0 180.0 C 275.0 190.0, 325.0 197.5, 375.0 210.0 C 425.0 222.5, 475.0 255.0, 525.0 255.0 C 575.0 255.0, 625.0 227.5, 675.0 210.0 C 725.0 192.5, 775.0 169.2, 825.0 150.0 C 875.0 130.8, 925.0 96.7, 975.0 95.0 C 1025.0 93.3, 1075.0 122.5, 1125.0 140.0 C 1175.0 157.5, 1225.0 183.3, 1275.0 200.0 C 1325.0 216.7, 1375.0 239.2, 1425.0 240.0 C 1475.0 240.8, 1525.0 226.7, 1575.0 205.0 C 1625.0 183.3, 1700.0 125.8, 1725.0 110.0 L 1800 53.0" />
+          </svg>
+        <div class="trend__mark" style="left:29.17%;">
+          <div class="trend__chip" style="top:160px;">data 01</div>
+          <div class="trend__stalk" style="top:255px; height:215px;"></div>
+          <div class="trend__dot" style="position:absolute; top:255px; left:0; transform:translate(-50%,-50%);"></div>
+        </div>
+        <div class="trend__mark" style="left:54.17%;">
+          <div class="trend__chip" style="top:0px;">data 02</div>
+          <div class="trend__stalk" style="top:95px; height:375px;"></div>
+          <div class="trend__dot" style="position:absolute; top:95px; left:0; transform:translate(-50%,-50%);"></div>
+        </div>
+        <div class="trend__mark" style="left:79.17%;">
+          <div class="trend__chip" style="top:145px;">data 01</div>
+          <div class="trend__stalk" style="top:240px; height:230px;"></div>
+          <div class="trend__dot" style="position:absolute; top:240px; left:0; transform:translate(-50%,-50%);"></div>
+        </div>
+          <div class="trend__months"><div class="trend__m">Nov</div><div class="trend__m">Dec</div><div class="trend__m">Jan</div><div class="trend__m">Feb</div><div class="trend__m">Mar</div><div class="trend__m">Apr</div><div class="trend__m">May</div><div class="trend__m">Jun</div><div class="trend__m">Jul</div><div class="trend__m">Aug</div><div class="trend__m">Sep</div><div class="trend__m">Oct</div></div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">18</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Value chain (hub-and-spoke SAMPLE / bespoke) -->
+  <section data-label="Value Chain">
+    <div class="slide is-dove" data-screen-label="Value Chain">
+      <div class="c-head">
+        <h2 class="c-title anim">음악 IP 생애 가치 상승을 위한 얼라이언스 협력</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="hub anim-3">
+          <svg class="hub__ring" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="250"/><g transform="translate(447.3 94.2) rotate(42.0)"><path d="M 0 -11 L 20 0 L 0 11 Z" fill="var(--mint-500)"/></g><g transform="translate(194.5 514.9) rotate(-160.0)"><path d="M 0 -11 L 20 0 L 0 11 Z" fill="var(--mint-500)"/></g></svg>
+          <div class="hub__center"><div class="hub__core">IP</div></div>
+        <div class="hub__pill" style="left:32.6%; top:13.8%;">멤버십·커뮤니티</div>
+        <div class="hub__pill" style="left:67.4%; top:13.8%;">콘텐츠</div>
+        <div class="hub__pill" style="left:86.9%; top:46.4%;">팝업·이벤트</div>
+        <div class="hub__pill" style="left:69.6%; top:84.8%;">글로벌 물류 풀필먼트</div>
+        <div class="hub__pill" style="left:31.5%; top:85.5%;">MD·굿즈</div>
+        <div class="hub__pill" style="left:13.0%; top:48.6%;">마케팅·프로모션</div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">19</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Line table (2-col: category + detail) · A layout -->
+  <section data-label="Content · Table">
+    <div class="slide is-dove" data-screen-label="Content Table">
+      <div class="c-head">
+        <h2 class="c-title anim">음악 IP 생애 가치 상승을 위한 얼라이언스 협력</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <table class="ltable anim-3">
+          <colgroup><col style="width:38%;" /><col style="width:62%;" /></colgroup>
+          <thead><tr><th>타이틀</th><th>상세 내용</th></tr></thead>
+          <tbody>
+            <tr><td class="lt-cat">내용 입력</td><td>잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+            <tr><td class="lt-cat">내용 입력</td><td>잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+            <tr><td class="lt-cat">내용 입력</td><td>잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+            <tr><td class="lt-cat">내용 입력</td><td>잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+            <tr><td class="lt-cat">내용 입력</td><td>잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">20</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Line table (multi-column variant) · A layout -->
+  <section data-label="Content · Table 2col">
+    <div class="slide is-dove" data-screen-label="Content Table 2col">
+      <div class="c-head">
+        <h2 class="c-title anim">음악 IP 생애 가치 상승을 위한 얼라이언스 협력</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="lt-cols anim-3">
+          <table class="ltable">
+            <thead><tr><th style="text-align:center;">상세 내용</th></tr></thead>
+            <tbody>
+              <tr><td style="text-align:center;">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+              <tr><td style="text-align:center;">온·오프라인 채널을 유기적으로 연결해 구매 전환을 이끌어냅니다.</td></tr>
+              <tr><td style="text-align:center;">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+              <tr><td style="text-align:center;">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+              <tr><td style="text-align:center;">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+            </tbody>
+          </table>
+          <table class="ltable">
+            <thead><tr><th style="text-align:center;">상세 내용</th></tr></thead>
+            <tbody>
+              <tr><td style="text-align:center;">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+              <tr><td style="text-align:center;">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+              <tr><td style="text-align:center;">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+              <tr><td style="text-align:center;">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+              <tr><td style="text-align:center;">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">21</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Fill table (2-col capsule cards, multi-line OK) · A layout -->
+  <section data-label="Content · FillTable">
+    <div class="slide is-dove" data-screen-label="Content FillTable">
+      <div class="c-head">
+        <h2 class="c-title anim">음악 IP 생애 가치 상승을 위한 얼라이언스 협력</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="ftable anim-3">
+          <div class="ftable__row ftable__row--head" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell">타이틀</div>
+            <div class="ftable__cell">상세 내용</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell ftable__cell--cat ftable__cell--center">내용 입력</div>
+            <div class="ftable__cell">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell ftable__cell--cat ftable__cell--center ftable__cell--sel">내용 입력</div>
+            <div class="ftable__cell ftable__cell--sel">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell ftable__cell--cat ftable__cell--center">내용 입력</div>
+            <div class="ftable__cell">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다. 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다. 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:38% 1fr;">
+            <div class="ftable__cell ftable__cell--cat ftable__cell--center">내용 입력</div>
+            <div class="ftable__cell">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</div>
+          </div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">22</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT · Fill table (multi-column, lilac header) · A layout -->
+  <section data-label="Content · FillTable 2col">
+    <div class="slide is-dove" data-screen-label="Content FillTable 2col">
+      <div class="c-head">
+        <h2 class="c-title anim">음악 IP 생애 가치 상승을 위한 얼라이언스 협력</h2>
+        <p class="c-lead anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area">
+        <div class="ftable anim-3">
+          <div class="ftable__row ftable__row--head" style="grid-template-columns:1fr 1fr;">
+            <div class="ftable__cell ftable__cell--lilac ftable__cell--center">상세 내용</div>
+            <div class="ftable__cell ftable__cell--lilac ftable__cell--center">상세 내용</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:1fr 1fr;">
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:1fr 1fr;">
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:1fr 1fr;">
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:1fr 1fr;">
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+          </div>
+          <div class="ftable__row" style="grid-template-columns:1fr 1fr;">
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+            <div class="ftable__cell ftable__cell--center">잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션</div>
+          </div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">23</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · EOD · Thank you -->
+  <!-- EOD · A (lilac) — same layout as inner cover -->
+  <section data-label="EOD · A">
+    <div class="slide is-black cover cover-inner theme-a" data-screen-label="EOD A">
+      <img class="slide__bg" src="../assets/bg_EOD-A.png" alt="" />
+      <div class="cover-inner__scrim"></div>
+      <h1 class="ci__title ci__title--latin anim">THANK YOU</h1>
+      <div class="ci__chip anim-2">for the NEXT</div>
+      <p class="ci__pov anim-2">아티스트의 성공을 위해,<br />드림어스의 음악IP360 전문가와 당신의 고민을 나누어주세요.</p>
+      <div class="ci__date anim-3">@Dream/김드림_Creative</div>
+      <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+    </div>
+  </section>
+
+  <!-- EOD · B (mint) -->
+  <section data-label="EOD · B">
+    <div class="slide is-black cover cover-inner theme-b" data-screen-label="EOD B">
+      <img class="slide__bg" src="../assets/bg_EOD-B.png" alt="" />
+      <div class="cover-inner__scrim"></div>
+      <h1 class="ci__title ci__title--latin anim">THANK YOU</h1>
+      <div class="ci__chip anim-2">for the NEXT</div>
+      <p class="ci__pov anim-2">함께 만들 다음 무대를 기대하며,<br />드림어스가 그 여정을 끝까지 함께하겠습니다.</p>
+      <div class="ci__date anim-3">@Dream/김드림_Creative</div>
+      <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+    </div>
+  </section>
+
+  <!-- EOD · C (yellow) -->
+  <section data-label="EOD · C">
+    <div class="slide is-black cover cover-inner theme-c" data-screen-label="EOD C">
+      <img class="slide__bg" src="../assets/bg_EOD-C.png" alt="" />
+      <div class="cover-inner__scrim"></div>
+      <h1 class="ci__title ci__title--latin anim">THANK YOU</h1>
+      <div class="ci__chip anim-2">for the NEXT</div>
+      <p class="ci__pov anim-2">리스너를 팬으로 잇는 다음 단계,<br />지금 드림어스와 함께 설계해보세요.</p>
+      <div class="ci__date anim-3">@Dream/김드림_Creative</div>
+      <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+    </div>
+  </section>
+
+</deck-stage>
+
+<script>
+  // populate the AGENDA columns (1–08 / 09–16)
+  (function () {
+    const items = "음원의 유통발매가 어쩌구 저쩌구";
+    const cols = document.querySelectorAll('.ag-col');
+    if (!cols.length) return;
+    let n = 1;
+    cols.forEach((col) => {
+      for (let i = 0; i < 8; i++) {
+        const row = document.createElement('div');
+        row.className = 'ag-row';
+        const no = String(n).padStart(2, '0');
+        row.innerHTML = '<span class="ag-no">' + no + '</span><span class="ag-txt">' + items + '</span>';
+        col.appendChild(row);
+        n++;
+      }
+    });
+  })();
+</script>
+<script src="deck-stage.js"></script>
+</body>
+</html>

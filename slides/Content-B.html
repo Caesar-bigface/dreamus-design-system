@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreamus slide — Content · B</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="slide.css" />
+</head>
+<body>
+<div class="dm-stage">
+  <div class="slide is-dove" data-screen-label="Content B">
+      <div class="c-head--split">
+        <h2 class="c-title anim">우리는 음악의 잠재력을<br />세상의 가치로 만듭니다</h2>
+        <div class="c-lead c-lead--top anim-2">
+          <p style="margin:0;">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+          <p style="margin:14px 0 0;">아티스트 IP의 결을 살린 콘텐츠와 굿즈로 팬 경험의 밀도를 높이고, 온·오프라인 채널을 유기적으로 연결합니다.</p>
+        </div>
+      </div>
+      <div class="c-area" style="top:330px;">
+        <div class="c-split2 anim-3">
+          <img src="../assets/bg_Cover-A.png" alt="" />
+          <img src="../assets/bg_Cover-C.png" alt="" />
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">04</div>
+      </div>
+    </div>
+</div>
+<script>
+  (function () {
+    const stage = document.querySelector('.dm-stage');
+    const slide = stage.querySelector('.slide');
+    function fit() { const s = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080); slide.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+    new ResizeObserver(fit).observe(stage); fit();
+  })();
+</script>
+</body>
+</html>

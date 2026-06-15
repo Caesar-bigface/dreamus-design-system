@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreamus slide — Agenda · B</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="slide.css" />
+</head>
+<body>
+<div class="dm-stage">
+  <div class="slide is-dove" data-screen-label="Agenda B">
+        <h1 class="agenda__title anim" style="position:absolute; left:60px; top:60px;">AGENDA</h1>
+        <div class="ag-b anim-2">
+          <div class="ag-item"><span class="ag-item__no">01</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">02</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">03</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">04</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">05</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">06</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">07</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+          <div class="ag-item"><span class="ag-item__no">08</span><span class="ag-item__t">음원의 유통발매가 어쩌구 저쩌구</span></div>
+        </div>
+        <div class="dm-footer dm-footer--plain">
+          <div class="dm-footer__rule"></div>
+          <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+          <div class="dm-footer__page">01</div>
+        </div>
+      </div>
+</div>
+<script>
+  (function () {
+    const stage = document.querySelector('.dm-stage');
+    const slide = stage.querySelector('.slide');
+    function fit() {
+      const s = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080);
+      slide.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+    }
+    new ResizeObserver(fit).observe(stage); fit();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreamus slide — EOD · C</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="slide.css" />
+</head>
+<body>
+<div class="dm-stage">
+  <div class="slide is-black cover cover-inner theme-c" data-screen-label="EOD C">
+        <img class="slide__bg" src="../assets/bg_EOD-C.png" alt="" />
+        <div class="cover-inner__scrim"></div>
+        <h1 class="ci__title ci__title--latin anim">THANK YOU</h1>
+        <div class="ci__chip anim-2">for the NEXT</div>
+        <p class="ci__pov anim-2">리스너를 팬으로 잇는 다음 단계,<br />지금 드림어스와 함께 설계해보세요.</p>
+        <div class="ci__date anim-3">@Dream/김드림_Creative</div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-white.svg" alt="Dreamus" />
+      </div>
+</div>
+<script>
+  (function () {
+    const stage = document.querySelector('.dm-stage');
+    const slide = stage.querySelector('.slide');
+    function fit() {
+      const s = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080);
+      slide.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+    }
+    new ResizeObserver(fit).observe(stage); fit();
+  })();
+</script>
+</body>
+</html>

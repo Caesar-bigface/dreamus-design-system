@@ -1,0 +1,401 @@
+/* ============================================================
+   DREAMUS slide template — shared slide styles
+   Canvas: 1920 × 1080. Import colors_and_type.css before this.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ---- standalone scaling stage (one slide per page) ---- */
+.dm-stage {
+  position: fixed; inset: 0; background: var(--ink);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.dm-stage .slide { position: absolute; top: 50%; left: 50%; }
+
+/* ---- the 1920×1080 board ---- */
+.slide {
+  width: 1920px; height: 1080px;
+  background: var(--paper);
+  color: var(--fg-1);
+  font-family: var(--font-kr);
+  position: relative;
+  overflow: hidden;
+  transform-origin: center center;
+}
+.slide.is-dove  { background: var(--dove); }
+.slide.is-black { background: var(--ink); color: var(--fg-on-dark); }
+.slide.is-mint  { background: var(--mint); }
+.slide.is-lilac { background: var(--lilac); color: var(--ink); }
+.slide.is-yellow{ background: var(--yellow); color: var(--ink); }
+
+/* full-bleed cover photo / texture */
+.slide__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.slide > *:not(.slide__bg) { position: relative; z-index: 1; }
+
+/* ================= FOOTER · rule at y=1000 (80px from bottom) ================= */
+.slide > .dm-footer {
+  position: absolute; left: var(--margin-x); width: 1800px; top: 1000px;
+  height: var(--footer-h);
+}
+.dm-footer__rule {
+  position: absolute; left: 0; width: 100%; top: 0; height: var(--line-w); background: var(--line-ink);
+}
+.is-black .dm-footer__rule { background: var(--line-on-dark); }
+.dm-logo { height: 28px; width: auto; display: block; }
+.dm-footer .dm-logo { position: absolute; left: 0; top: 26px; }
+.dm-footer__chapter {
+  position: absolute; left: 915px; top: 28px;
+  font-family: var(--font-kr); font-weight: 600; font-size: 26px; line-height: 1; white-space: nowrap;
+}
+.dm-footer__page {
+  position: absolute; left: 1700px; width: 100px; text-align: right; top: 24px;
+  font-family: var(--font-num); font-weight: 500; font-style: italic; font-size: 30px; line-height: 1;
+}
+
+/* ================= COVER SET · front (겉표지) + inner (속표지) ================= */
+/* shared */
+.cover-front, .cover-inner { --cv-accent: var(--lilac); }
+.cover-front.theme-b, .cover-inner.theme-b { --cv-accent: var(--mint); }
+.cover-front.theme-c, .cover-inner.theme-c { --cv-accent: var(--yellow); }
+.cover-front .dm-logo, .cover-inner .dm-logo { position: absolute; left: var(--margin-x); bottom: 60px; height: 34px; }
+
+/* --- FRONT COVER: sharp full-bleed image (slogan is baked into the art) --- */
+.cover-front .cf__doctype {
+  position: absolute; right: var(--margin-x); top: 70px;
+  font-family: var(--font-num); font-weight: 700; font-size: 34px; letter-spacing: -0.01em;
+  color: var(--paper); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px;
+}
+
+/* --- INNER COVER: blurred + dark image, with live text --- */
+.cover-inner .cover-inner__scrim {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.18) 45%, rgba(0,0,0,0) 70%),
+              linear-gradient(0deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 40%);
+}
+.cover-inner .ci__title {
+  position: absolute; left: var(--margin-x); top: 80px; margin: 0; max-width: 1500px;
+  font-family: var(--font-kr); font-weight: 700; font-size: 120px; line-height: var(--lh-display);
+  letter-spacing: -0.01em; color: var(--cv-accent);
+}
+.cover-inner .ci__title .latin { font-family: var(--font-num); font-weight: 700; }
+.cover-inner .ci__title--latin { font-family: var(--font-num); font-weight: 700; }
+.cover-inner .ci__chip {
+  position: absolute; right: var(--margin-x); top: 600px;
+  border: 1.5px solid var(--paper); color: var(--paper);
+  padding: 12px 26px; font-family: var(--font-kr); font-weight: 700; font-size: 34px; line-height: 1;
+}
+.cover-inner .ci__pov {
+  position: absolute; right: var(--margin-x); top: 700px; text-align: right; max-width: 1180px;
+  font-family: var(--font-kr); font-weight: 400; font-size: 30px; line-height: 1.45; color: var(--paper);
+}
+.cover-inner .ci__date {
+  position: absolute; right: var(--margin-x); top: 884px; text-align: right;
+  font-family: var(--font-kr); font-weight: 600; font-size: 28px; letter-spacing: -0.01em; color: var(--paper);
+}
+
+/* ================= COVER / EOD chrome (front/inner + thank-you) ================= */
+.cover .cover__date {
+  position: absolute; right: var(--margin-x); bottom: 90px; text-align: right;
+  font-family: var(--font-num); font-weight: 500; font-size: 30px; letter-spacing: -0.01em;
+}
+.cover .dm-logo { position: absolute; left: var(--margin-x); bottom: 70px; height: 32px; }
+
+/* ================= CONTENT primitives ================= */
+/* content area: 60px sides, 64px top, clears footer at bottom */
+.c-pad { position: absolute; inset: 0; padding: var(--content-top) var(--margin-x) var(--content-bottom); }
+
+/* 6-column grid (275px cols, 30px gutters) — use .col-span-N children */
+.c-grid { display: grid; grid-template-columns: repeat(6, var(--col-w)); column-gap: var(--gutter); }
+.col-span-1 { grid-column: span 1; } .col-span-2 { grid-column: span 2; }
+.col-span-3 { grid-column: span 3; } .col-span-4 { grid-column: span 4; }
+.col-span-5 { grid-column: span 5; } .col-span-6 { grid-column: span 6; }
+
+.c-eyebrow { font-family: var(--font-num); font-weight: 700; font-size: 30px; letter-spacing: -0.01em; color: var(--ink); }
+.c-title { font-family: var(--font-kr); font-weight: 700; font-size: 80px; line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
+.c-title--md { font-size: var(--t-title-64); }
+.c-lead { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-30); line-height: 1.45; color: var(--fg-1); }
+.c-body { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-30); line-height: 1.45; }
+
+/* ================= CONTENT layout (title + lead + content area) ================= */
+/* content area = ≥80px below the lead, ≥40px above the footer rule (y=1000 → bottom 960) */
+.slide > .c-head { position: absolute; left: calc(var(--margin-x) - 5px); right: var(--margin-x); top: var(--content-top); }
+.c-head .c-title { font-size: 80px; line-height: 1.25; }
+.c-head .c-lead { margin-top: 22px; font-weight: 400; }
+/* ===== CONTENT PLACEMENT MATRIX =====================================
+   A/B : content-area height is VARIABLE (grows as the head shrinks).
+         Component spans FULL WIDTH; if shorter than the area it is
+         CENTERED vertically.  → flex column, justify-content:center.
+   C   : content-area is FIXED. Component spans FULL HEIGHT; if narrower
+         than the area it is aligned to the RIGHT edge.
+         → flex row, justify-content:flex-end, children height:100%.
+   =================================================================== */
+.slide > .c-area {
+  position: absolute; left: var(--margin-x); right: var(--margin-x); top: 330px; bottom: 120px;
+  display: flex; flex-direction: column; justify-content: center; align-items: stretch;
+}
+.slide > .c-area > * { width: 100%; }   /* full width; natural height → centered when shorter */
+
+/* B type (3:3) — title left 3col, lead right 3col, content area below */
+.slide > .c-head--split { position: absolute; left: calc(var(--margin-x) - 5px); right: var(--margin-x); top: var(--content-top);
+  display: grid; grid-template-columns: 885px 885px; column-gap: 30px; align-items: start; }
+.c-head--split .c-title { font-size: 80px; line-height: 1.25; }
+.c-head--split .c-lead { font-weight: 400; }
+.c-head--split .c-lead--top { margin-top: 6px; }   /* align lead 1st line visual-top with the big title */
+.c-split2 { display: grid; grid-template-columns: 885px 885px; column-gap: 30px; height: 100%; }
+.c-split2 > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* C type (2:4) — title+lead stacked in left 2col (top-aligned, 60px gap), content in right 4col */
+.slide > .c-head--24 { position: absolute; left: calc(var(--margin-x) - 5px); top: var(--content-top); width: 580px; }
+/* .c-r4 = legacy alias of .c-area--24 (same right-4col box, full-height children, right-aligned) */
+.slide > .c-r4 {
+  position: absolute; left: 670px; right: var(--margin-x); top: var(--content-top); bottom: 120px;
+  display: flex; flex-direction: row; justify-content: flex-end; align-items: stretch;
+}
+.c-r4 > * { height: 100%; }
+.c-head--24 .c-title { font-size: 80px; line-height: 1.25; }
+.c-head--24 .c-lead { font-weight: 400; margin-top: 60px; }
+.slide > .c-area--24 {
+  position: absolute; left: 670px; right: var(--margin-x); top: var(--content-top); bottom: 120px;
+  display: flex; flex-direction: row; justify-content: flex-end; align-items: stretch;
+}
+.c-area--24 > * { height: 100%; }   /* full height; natural width → right-aligned when narrower */
+.c-area--24 > img { object-fit: cover; }
+
+/* ---- Stat mosaic (binary area split: 1/2 → 1/4 → 1/8 → 1/8) ---- */
+/* not value-proportional; biggest metric halves the area, repeat. 4 cells. */
+.mosaic { display: grid; width: 100%; height: 100%; gap: 20px; }
+/* A type · horizontal-first split (biggest on the left, full height) */
+.mosaic--h {
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas: "s1 s2 s3" "s1 s2 s4";
+}
+/* C type · vertical-first split (biggest on top, full width) */
+.mosaic--v {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr;
+  grid-template-areas: "s1 s1" "s1 s1" "s2 s3" "s2 s4";
+}
+.mz--s1 { grid-area: s1; } .mz--s2 { grid-area: s2; }
+.mz--s3 { grid-area: s3; } .mz--s4 { grid-area: s4; }
+.mz {
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-radius: var(--r-block); padding: 40px; overflow: hidden;
+}
+.mz--white { box-shadow: inset 0 0 0 var(--line-w) var(--line-soft); }
+.mz__num { font-family: var(--font-num); font-weight: 500; line-height: .9; color: var(--ink); letter-spacing: -0.01em; }
+.mz__cat { font-family: var(--font-kr); font-weight: 500; font-size: 30px; line-height: 1.25; color: var(--ink); }
+.mz__num--hi { font-weight: 700; } /* opt-in: manual emphasis only, NOT applied by default */
+/* number scale by cell size */
+.mz--s1 .mz__num { font-size: 200px; }
+.mz--s2 .mz__num { font-size: 110px; }
+.mz--s3 .mz__num, .mz--s4 .mz__num { font-size: 90px; }
+.mosaic--v .mz--s1 .mz__num { font-size: 220px; }
+.mosaic--v .mz--s3 .mz__num, .mosaic--v .mz--s4 .mz__num { font-size: 80px; }
+
+/* ---- Solution CARDS (2–5 white boxes, accent chip top-right) ---- */
+/* fills content area: equal-width row, each card bottom-anchors title+desc */
+.s-cards { display: flex; gap: 40px; width: 100%; height: 100%; }
+.s-cards > * { flex: 1 1 0; min-width: 0; }
+.s-card { position: relative; background: var(--paper); border-radius: var(--r-block); padding: 48px; display: flex; flex-direction: column; }
+.s-card__chip { position: absolute; top: 40px; right: 40px; border-radius: var(--r-bar); padding: 14px 26px; font-family: var(--font-num); font-weight: 700; font-size: 30px; line-height: 1; color: var(--ink); }
+.s-card__body { margin-top: auto; }
+.s-card__title { font-family: var(--font-kr); font-weight: 700; font-size: 42px; line-height: 1.25; margin: 0; color: var(--ink); }
+.s-card__desc { font-family: var(--font-kr); font-weight: 400; font-size: 28px; line-height: 1.45; margin: 24px 0 0; color: var(--grey-700); }
+
+/* ---- Solution CIRCLES (2–5 accent circles, centered content) ---- */
+.s-circles { display: flex; gap: 40px; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.s-circles > * { flex: 1 1 0; min-width: 0; }
+.s-circle { aspect-ratio: 1 / 1; max-height: 100%; margin: 0 auto; border-radius: 50%; background: var(--lilac); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 56px; box-sizing: border-box; }
+.s-circle__label { font-family: var(--font-num); font-weight: 700; font-size: 30px; line-height: 1; color: var(--ink); text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.s-circle__title { font-family: var(--font-kr); font-weight: 700; font-size: 42px; line-height: 1.25; margin: 56px 0 0; color: var(--ink); }
+.s-circle__desc { font-family: var(--font-kr); font-weight: 400; font-size: 28px; line-height: 1.45; margin: 28px 0 0; color: var(--ink); text-wrap: balance; }
+
+/* ---- Text BANDS (2–5 stair-stepped text bars, accent fills) ---- */
+/* each band is a rounded bar of body copy, horizontally staggered; bold via <strong> */
+.t-bands { display: flex; flex-direction: column; gap: 40px; width: 100%; }
+.t-band { border-radius: var(--r-block); padding: 40px 56px; box-sizing: border-box;
+  font-family: var(--font-kr); font-weight: 400; font-size: 34px; line-height: 1.45; color: var(--ink); }
+.t-band strong { font-weight: 700; }
+/* stair offsets — repeat every 3 bands; tune inline per slide if needed */
+.t-band:nth-child(3n+1) { width: 72%; margin-left: 18%; }
+.t-band:nth-child(3n+2) { width: 70%; margin-left: 0; }
+.t-band:nth-child(3n+3) { width: 72%; margin-left: 28%; }
+
+/* ---- Trend curve (추이 그래프) — smooth dashed line + filled area,
+   focus on the TREND over time, not exact values. SVG plot (1800×470)
+   + HTML month axis + HTML data markers (dot, stalk, chip). ---- */
+.trend { position: relative; width: 100%; }
+.trend__plot { display: block; width: 100%; height: auto; overflow: visible; }
+.trend__grid { stroke: var(--line-grid); stroke-width: 1.5; stroke-dasharray: 6 10; opacity: .55; }
+.trend__grid--year { stroke: var(--line-grid-strong); stroke-width: 2.5; opacity: 1; }
+.trend__line { fill: none; stroke: var(--line-ink); stroke-width: 5; stroke-linecap: butt; stroke-dasharray: 15 19; }
+.trend__halo { fill: none; stroke: var(--dove); stroke-width: 13; stroke-linecap: round; }
+.trend__months { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 20px; }
+.trend__m { font-family: var(--font-kr); font-weight: 600; font-size: 30px; line-height: 1; color: var(--ink); text-align: center; }
+/* data markers — absolutely placed over the plot by left% */
+.trend__mark { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.trend__stalk { position: absolute; width: 4px; background: var(--yellow); border-radius: 2px; transform: translateX(-50%); }
+.trend__dot { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 10px var(--yellow); }
+.trend__chip { position: absolute; transform: translate(-50%, -50%); background: var(--yellow); border-radius: var(--r-bar); padding: 12px 22px; font-family: var(--font-num); font-weight: 700; font-size: 30px; line-height: 1; color: var(--ink); white-space: nowrap; }
+
+/* ---- Value-chain · hub-and-spoke (SAMPLE / bespoke pattern) ---- */
+.hub { position: relative; width: 100%; height: 100%; }
+.hub__center { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 430px; height: 430px; border-radius: 50%; background: var(--mint-100); display: flex; align-items: center; justify-content: center; }
+.hub__core { width: 252px; height: 252px; border-radius: 50%; background: var(--mint); display: flex; align-items: center; justify-content: center; font-family: var(--font-num); font-weight: 700; font-size: 120px; line-height: 1; color: var(--ink); }
+.hub__ring { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); overflow: visible; }
+.hub__ring circle { fill: none; stroke: var(--mint-500); stroke-width: var(--line-w-ring); stroke-dasharray: 10 14; }
+.hub__pill { position: absolute; transform: translate(-50%,-50%); background: var(--paper); border-radius: var(--r-pill); padding: 22px 42px; font-family: var(--font-kr); font-weight: 700; font-size: 34px; line-height: 1; color: var(--ink); box-shadow: 0 10px 28px rgba(0,0,0,.10); white-space: nowrap; }
+
+/* ---- Line table (행 구분선만 있는 표) ---- */
+/* full content width; row height 100px (min 90). header bold, category col bold. */
+.ltable { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ltable th, .ltable td { text-align: left; font-family: var(--font-kr); font-size: 30px; line-height: var(--lh-body); color: var(--ink); padding: 0 8px; vertical-align: middle; }
+.ltable th { font-weight: 700; height: 70px; border-bottom: var(--rule); }
+.ltable td { height: 100px; border-bottom: var(--rule); font-weight: 400; }
+.ltable tr:last-child td { border-bottom: none; }
+.ltable .lt-cat { font-weight: 700; }     /* category cell = bold */
+.ltable--tight td { height: 90px; }        /* use when rows must compress */
+/* multi-column variant: each column is its own .ltable in a gap'd grid,
+   so dividers are INDEPENDENT per column (a 2-paragraph cell only splits
+   its own column's row line, not the neighbour's). */
+.lt-cols { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0 60px; width: 100%; }
+.lt-cols .ltable { width: 100%; }
+/* GUIDANCE: keep each cell to ONE line — tables read best scanned row-by-row.
+   .ltable--1line clamps cells to a single line (ellipsis) as a safety net;
+   prefer shortening the copy over relying on the clamp. */
+.ltable--1line td, .ltable--1line th { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- Fill table (capsule-cell 표) — rows are filled cards, NOT just lines.
+   Cells grow with content (multi-line OK). Header = solid bar. ---- */
+.ftable { display: flex; flex-direction: column; gap: 16px; width: 100%; max-height: 100%; height: 100%; }
+.ftable__row { display: grid; gap: 20px; flex: 1 1 auto; min-height: 0; }
+.ftable__row--head { flex: 0 0 auto; }
+.ftable__cell { background: var(--paper); border-radius: var(--r-block); padding: 22px 36px; min-height: 0; display: flex; align-items: center; font-family: var(--font-kr); font-weight: 400; font-size: 30px; line-height: 1.45; color: var(--ink); }
+.ftable__cell--cat { font-weight: 700; }
+.ftable__cell--center { justify-content: center; text-align: center; }
+.ftable__row--head .ftable__cell { background: var(--grey-800); color: var(--paper); font-weight: 700; min-height: 0; padding: 22px 36px; }
+.ftable__row--head .ftable__cell--lilac { background: var(--lilac); color: var(--ink); }
+.ftable__cell--sel { box-shadow: inset 0 0 0 var(--line-w-mid) var(--lilac-600); color: var(--lilac-600); }
+.ftable__cell--sel.ftable__cell--cat { color: var(--lilac-600); }
+
+/* roadmap / gantt component (content example) */
+.gantt { position: absolute; inset: 0; }
+.gantt__grid { position: absolute; top: 0; bottom: 72px; width: 0; border-left: var(--line-w-mid) dashed var(--line-mid); }
+.gantt__wk { position: absolute; bottom: 18px; font-family: var(--font-num); font-weight: 400; font-size: 30px; color: var(--ink); white-space: nowrap; }
+.gantt__bar { position: absolute; height: 88px; border-radius: var(--r-bar); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-kr); font-weight: 700; font-size: 30px; color: var(--ink); }
+.gantt__bar--white { background: var(--paper); box-shadow: inset 0 0 0 var(--line-w) var(--line-soft); }
+
+/* ---- bar charts (track tint + solid fill), brand palette ---- */
+/* horizontal bars */
+.hbars { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; }
+.hbar { position: relative; flex: 1; border-radius: var(--r-bar); }     /* track tint via inline bg, fills available height */
+.hbar__fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--r-bar); } /* width% + solid bg inline */
+/* bottom labels share ONE baseline (≈40px above bar bottom). bottom offset = baseline − font descender, so larger type sits lower to keep baselines aligned */
+.hbar__pct { position: absolute; right: 30px; bottom: 14px; font-family: var(--font-num); font-weight: 500; font-size: 120px; line-height: 1; color: var(--ink); }
+.hbar__pct--hi { font-weight: 700; } /* opt-in: manual emphasis only, NOT applied by default */
+.hbar__year { position: absolute; left: 36px; bottom: 23px; font-family: var(--font-num); font-weight: 500; font-size: 42px; line-height: 1; color: var(--ink); }
+.hbar__year--mid { /* deprecated: labels now share the bottom baseline */ }
+.hbar__cat { position: absolute; right: 44px; bottom: 25px; font-family: var(--font-kr); font-weight: 500; font-size: 34px; line-height: 1; color: var(--ink); }
+/* vertical columns */
+.cols { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 30px; }
+.col-bar { position: relative; flex: 1; height: 100%; border-radius: var(--r-bar); }        /* track tint via inline bg */
+.col-bar__fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: var(--r-bar); display: flex; flex-direction: column; justify-content: space-between; padding: 30px 28px; box-sizing: border-box; }
+.col-bar__pct { font-family: var(--font-num); font-weight: 500; font-size: 80px; line-height: 1; color: var(--ink); }
+.col-bar__pct--hi { font-weight: 700; } /* opt-in: manual emphasis only, NOT applied by default */
+.col-bar__cat { font-family: var(--font-kr); font-weight: 500; font-size: 30px; line-height: 1; color: var(--ink); }
+
+/* pie chart (content component) — like donut but SOLID, and the metric
+   number size scales WITH the slice proportion (30% big → 3% tiny).
+   The conic-gradient + each label's font-size/top/left are set inline so
+   the chart is data-driven. Largest (remainder) slice is unlabeled. */
+.chart-pie { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.chart-pie__disc { position: relative; height: 100%; aspect-ratio: 1 / 1; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); } /* conic bg inline */
+/* RULE: each label is centered on its slice's geometric centroid — along the
+   slice mid-angle θ, at radius f·R where f = (2/3)·sin(α/2)/(α/2) (α = slice
+   angle). Big slices → label nearer center (~0.57R); thin slices → nearer edge
+   (~0.66R). left/top computed from that, font-size ∝ the value. Set inline. */
+.chart-pie__lbl { position: absolute; transform: translate(-50%,-50%); font-family: var(--font-num); font-weight: 500; line-height: 1; color: var(--ink); } /* left/top/font-size inline */
+.chart-pie__lbl--hi { font-weight: 700; } /* opt-in: manual emphasis only, NOT applied by default */
+
+/* big donut chart (content component) */
+.chart-donut { position: relative; width: 100%; height: 100%; }
+.chart-donut__ring { position: absolute; left: 55%; top: 50%; transform: translate(-50%,-50%); width: 860px; height: 860px; border-radius: 50%; }
+.chart-donut__ring::after { content: ""; position: absolute; inset: 27%; border-radius: 50%; background: var(--dove); }
+.chart-donut__lbl { position: absolute; font-family: var(--font-num); font-weight: 500; font-size: 52px; color: var(--ink); transform: translate(-50%,-50%); }
+/* legend (left column, above footer) */
+.slide > .c-legend { position: absolute; left: var(--margin-x); bottom: 150px; display: flex; flex-wrap: wrap; gap: 40px 56px; max-width: 1150px; }
+.c-legend .legend__item { font-weight: 400; font-size: 24px; }
+
+/* ---- Timeline component (one example of content) ---- */
+.tl { position: absolute; inset: 0; }
+.tl__axis { position: absolute; left: 0; right: 0; top: 118px; height: 6px; display: flex; border-radius: 3px; overflow: hidden; }
+.tl__axis i { display: block; height: 100%; }
+.tlc { position: absolute; top: 0; bottom: 0; }                 /* column reference line; left set inline */
+.tlc__year { position: absolute; top: 56px; left: 0; transform: translateX(-50%); font-family: var(--font-num); font-weight: 500; font-size: 30px; line-height: 1; white-space: nowrap; color: var(--ink); }
+.tlc__tick { position: absolute; top: 92px; left: 0; width: 1px; height: 26px; background: var(--ink); }
+.tlc__node { position: absolute; top: 109px; left: 0; width: 22px; height: 22px; border-radius: 50%; border: 4px solid var(--ink); background: var(--dove); transform: translate(-50%, 0); box-sizing: border-box; }
+.tlc__stalk { position: absolute; top: 120px; left: 0; width: 1px; background: var(--ink); }   /* height set inline */
+.tle { position: absolute; left: 0; white-space: nowrap; }            /* event; top set inline */
+.tle__dot { position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%); }
+.tle__dot--ring { width: 18px; height: 18px; background: var(--dove); border: 4px solid var(--ink); box-sizing: border-box; }
+.tle__h { font-family: var(--font-kr); font-weight: 700; font-size: 28px; line-height: 1; margin: 0 0 0 28px; }
+.tle__b { font-family: var(--font-kr); font-weight: 400; font-size: 24px; line-height: 1.4; color: var(--fg-2); margin: 12px 0 0 28px; }
+
+/* big page section divider — title top-left, giant bleed numeral bottom-right */
+.slide > .sec__title { position: absolute; left: var(--margin-x); top: var(--content-top); margin: 0;
+  font-family: var(--font-kr); font-weight: 700; font-size: 100px; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+.slide > .sec__bignum { position: absolute; right: var(--margin-x); bottom: 50px; text-align: right;
+  font-family: var(--font-num); font-weight: 500; font-size: 500px; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+
+/* 4-column cards: 1px line in front of EVERY column, color bar fills full
+   column width pinned to the bottom, columns contiguous (no gutter) */
+.col-grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
+.col { padding: 0 28px 28px; border-left: var(--rule); position: relative; }
+.col__h { font-family: var(--font-kr); font-weight: 700; font-size: 38px; margin: 0 0 24px; }
+.col__b { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-30); line-height: 1.45; }
+.col__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; }
+
+/* legend chips (donut) */
+.legend { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; }
+.legend__item { display: flex; gap: 14px; align-items: center; font-family: var(--font-kr); font-weight: 500; font-size: var(--t-body-30); }
+.legend__dot { width: 30px; height: 30px; border-radius: 50%; flex: none; }
+
+/* ================= AGENDA · 3 types ================= */
+/* footer variant for agenda: no rule, no chapter */
+.dm-footer--plain .dm-footer__rule { display: none; }
+
+.agenda__title {
+  font-family: var(--font-kr); font-weight: 500; font-size: 100px; line-height: 1.25;
+  letter-spacing: -0.02em; margin: 0;
+}
+
+/* --- Type A (≤5): big numerals, label right-aligned (grid: num→col4 right, line+label→col5-6) --- */
+.slide > .ag-a { position: absolute; left: var(--margin-x); right: var(--margin-x); top: var(--content-top); bottom: 120px; }
+.ag-a__title { position: absolute; left: 0; top: 40px; }
+.ag-a__list { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; }
+.ag-a__row { flex: 1; display: grid; grid-template-columns: 885px 1fr; column-gap: 30px; align-items: center; }
+.ag-a__no { font-family: var(--font-num); font-weight: 500; font-size: 170px; line-height: 1; letter-spacing: -0.02em; text-align: right; }
+.ag-a__label { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; text-align: right; font-family: var(--font-kr); font-weight: 700; font-size: 80px; border-bottom: var(--rule); }
+
+/* --- Type B (6–8): single column on the right half --- */
+.slide > .ag-b { position: absolute; left: 1030px; right: var(--margin-x); top: 240px; height: 720px; display: flex; flex-direction: column; }
+.ag-b .ag-item { height: 90px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0; border-bottom: var(--rule); }
+.ag-b .ag-item__no { font-family: var(--font-num); font-weight: 500; font-size: 45px; line-height: 1; }
+.ag-b .ag-item__t { font-family: var(--font-kr); font-weight: 600; font-size: 42px; line-height: 1; text-align: right; }
+/* --- Type C (9–16): two B-style columns --- */
+.slide > .ag-c { position: absolute; left: 115px; right: var(--margin-x); top: 240px; height: 720px; display: grid; grid-template-columns: 830px 830px; justify-content: space-between; }
+.ag-c__col { display: flex; flex-direction: column; }
+.ag-c .ag-item { height: 90px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0; border-bottom: var(--rule); }
+.ag-c .ag-item__no { font-family: var(--font-num); font-weight: 500; font-size: 45px; line-height: 1; }
+.ag-c .ag-item__t { font-family: var(--font-kr); font-weight: 600; font-size: 42px; line-height: 1; text-align: right; }
+
+.ag-item { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 20px; padding: 18px 0; border-bottom: var(--rule); }
+.ag-item__no { font-family: var(--font-num); font-weight: 500; font-size: 24px; line-height: 1; color: var(--ink); }
+.ag-item__t { font-family: var(--font-kr); font-weight: 500; font-size: 26px; line-height: 1; }
+
+/* utility */
+.fill-mint { background: var(--mint); } .fill-lilac { background: var(--lilac); }
+.fill-yellow { background: var(--yellow); } .fill-dove { background: var(--grey-100); }
+.txt-mint { color: var(--mint); } .txt-lilac { color: var(--lilac); }

@@ -1,0 +1,56 @@
+<!-- @dsCard group="6 · Content" name="Roadmap / gantt" subtitle="week grid + bars" viewport="1280x720" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreamus slide — Content · Roadmap</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="slide.css" />
+</head>
+<body>
+<div class="dm-stage">
+  <div class="slide is-dove" data-screen-label="Content Roadmap">
+      <div class="c-head--split">
+        <h2 class="c-title anim">우리는 음악의 잠재력을 세상의 가치로 만듭니다</h2>
+        <p class="c-lead c-lead--top anim-2">국내외 주요 플랫폼과 자사 SNS 채널을 연계해 리스너의 신보 인지를 높이고, 잠재 청취자에게 효과적으로 도달할 수 있는 발매 프로모션을 제공합니다.</p>
+      </div>
+      <div class="c-area" style="top:330px;">
+        <div class="gantt anim-3">
+          <div class="gantt__grid" style="left:0%;"></div>
+          <div class="gantt__grid" style="left:25%;"></div>
+          <div class="gantt__grid" style="left:50%;"></div>
+          <div class="gantt__grid" style="left:75%;"></div>
+          <div class="gantt__grid" style="left:100%;"></div>
+          <div class="gantt__wk" style="left:0%;">1 week</div>
+          <div class="gantt__wk" style="left:25%; transform:translateX(-50%);">2 week</div>
+          <div class="gantt__wk" style="left:50%; transform:translateX(-50%);">3 week</div>
+          <div class="gantt__wk" style="left:75%; transform:translateX(-50%);">4 week</div>
+          <div class="gantt__wk" style="left:100%; transform:translateX(-100%);">5 week</div>
+          <div class="gantt__bar" style="top:30px;  left:0%;   width:21%; background:var(--mint);">기획하기</div>
+          <div class="gantt__bar" style="top:30px;  left:25%;  width:21%; background:var(--lilac);">제작과정</div>
+          <div class="gantt__bar" style="top:138px; left:35%;  width:15%; background:var(--mint);">유통</div>
+          <div class="gantt__bar" style="top:138px; left:50%;  width:21%; background:var(--yellow);">물류</div>
+          <div class="gantt__bar gantt__bar--white" style="top:246px; left:46%; width:19%;">판매</div>
+          <div class="gantt__bar" style="top:246px; left:65%;  width:22%; background:var(--lilac);">사후관리</div>
+          <div class="gantt__bar" style="top:354px; left:62%;  width:38%; background:var(--yellow);">판매</div>
+        </div>
+      </div>
+      <div class="dm-footer">
+        <div class="dm-footer__rule"></div>
+        <img class="dm-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+        <div class="dm-footer__chapter">01 섹션/챕터 타이틀 영역입니다</div>
+        <div class="dm-footer__page">06</div>
+      </div>
+    </div>
+</div>
+<script>
+  (function () {
+    const stage = document.querySelector('.dm-stage');
+    const slide = stage.querySelector('.slide');
+    function fit() { const s = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080); slide.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+    new ResizeObserver(fit).observe(stage); fit();
+  })();
+</script>
+</body>
+</html>

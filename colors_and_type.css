@@ -1,0 +1,147 @@
+/* ============================================================
+   DREAMUS — Document / Slide Design System
+   colors_and_type.css  ·  foundational tokens
+   ============================================================ */
+
+/* ---------- FONTS ---------- */
+/* Pretendard — Korean + Latin body/display (static weights) */
+@font-face { font-family: "Pretendard"; font-weight: 300; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Light.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Regular.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Medium.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Pretendard-SemiBold.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Bold.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/Pretendard-ExtraBold.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 900; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Black.otf") format("opentype"); }
+
+/* Instrument Sans — Latin display + numerals (variable) */
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-style: normal; font-display: swap; src: url("fonts/InstrumentSans.ttf") format("truetype"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-style: italic; font-display: swap; src: url("fonts/InstrumentSans-Italic.ttf") format("truetype"); }
+
+:root {
+  /* ============ TYPE FAMILIES ============ */
+  --font-kr:  "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;   /* Korean + body */
+  --font-num: "Instrument Sans", "Pretendard", system-ui, sans-serif;        /* Latin titles, numerals, page no. */
+
+  /* ============================================================
+     COLOR SYSTEM · two tiers
+       1) ACCENT  — 1 Lilac · 2 Mint · 3 Yellow  (5 steps each)
+       2) NEUTRAL — base (ink/paper) + dove canvas + grey ramp
+     ============================================================ */
+
+  /* ---------- ACCENT 1 · Lilac (5 steps) ---------- */
+  --lilac-50:   #DED8FD;
+  --lilac-200:  #CCC2FF;
+  --lilac:      #B5A7FF;   /* base step */
+  --lilac-500:  #8E8AFF;
+  --lilac-700:  #7570FF;
+  --lilac-100:  #D7D1F7;   /* extra tint (used by some chrome) */
+  --lilac-600:  #7570FF;   /* alias of 700 */
+
+  /* ---------- ACCENT 2 · Mint (5 steps) ---------- */
+  --mint-50:    #C9F9ED;
+  --mint-200:   #8FF5DC;
+  --mint:       #68E1C4;   /* base step */
+  --mint-500:   #11D1A3;
+  --mint-700:   #07B289;
+  --mint-100:   #B8EDE0;   /* extra tint */
+
+  /* ---------- ACCENT 3 · Yellow (5 steps) ---------- */
+  --yellow-50:  #FFFBD5;
+  --yellow:     #FEF486;   /* base step */
+  --yellow-300: #F4E323;
+  --yellow-500: #D9C809;
+  --yellow-700: #BCAD08;
+
+  /* ---------- NEUTRAL · base + canvas + grey ramp ---------- */
+  --paper:      #FFFFFF;   /* base · white (primary canvas) */
+  --grey-50:    #F2F2F2;
+  --dove:       #E6E8E9;   /* canvas · signature light-grey (FIXED) */
+  --grey-100:   #E6E8E9;   /* = dove */
+  --grey-200:   #D9D9D9;
+  --grey-300:   #D1D1D1;
+  --grey-500:   #8E8E8E;
+  --grey-700:   #484848;
+  --grey-800:   #383838;
+  --ink:        #000000;   /* base · black (primary text) */
+  --grey-900:   #000000;   /* = ink */
+
+  /* ============ SEMANTIC ============ */
+  --fg-1: var(--ink);            /* primary text */
+  --fg-2: var(--grey-700);       /* secondary text */
+  --fg-on-dark: var(--paper);    /* text on black covers */
+  --accent: var(--mint);         /* brand primary */
+  --hairline: rgba(0,0,0,0.9);   /* 1px rules + dividers */
+  --hairline-on-dark: rgba(255,255,255,0.85);
+
+  /* ============ LINE / HAIRLINE SYSTEM ============ */
+  /* widths */
+  --line-w:      1px;   /* hairline — rules, table rows, column dividers */
+  --line-w-mid:  2px;   /* emphasis — selected row, underline, gantt grid */
+  --line-w-ring: 4px;   /* accent rings — trend dot, hub ring */
+  /* colors (pair a width with a color) */
+  --line-ink:    var(--ink);       /* primary rule on light */
+  --line-soft:   var(--grey-200);  /* subtle card inner edge */
+  --line-mid:    var(--grey-500);  /* structural dashed (gantt) */
+  --line-on-dark: var(--hairline-on-dark); /* rule on black covers */
+  --line-grid:   var(--lilac);     /* chart gridlines */
+  --line-grid-strong: var(--lilac-700); /* year-change / emphasised gridline */
+  /* ready-made shorthands */
+  --rule:        var(--line-w) solid var(--line-ink);   /* the standard hairline rule */
+  --rule-soft:   var(--line-w) solid var(--line-soft);  /* subtle card edge */
+
+  /* ============ TYPE SCALE (px @ 1920×1080 canvas) ============ */
+  /* DISPLAY · cover / section = Pretendard Bold */
+  --t-display-120: 120px;  /* hero / cover title */
+  --t-display-100: 100px;
+  --t-display-80:  80px;
+  --t-display-60:  60px;
+  /* CONTENT TITLE · Pretendard Bold (content title 80px, lh 1.25) */
+  --t-title-88: 88px;      /* large display title */
+  --t-title-64: 64px;      /* compact content title */
+  /* HEADING · Pretendard Bold */
+  --t-h-42: 42px;
+  --t-h-38: 38px;
+  --t-h-34: 34px;
+  /* SUBHEAD · Pretendard SemiBold */
+  --t-sub-30: 30px;
+  --t-sub-28: 28px;
+  --t-sub-26: 26px;
+  --t-sub-24: 24px;
+  /* BODY · Pretendard Regular / Medium (body/lead 30px, lh 1.45) */
+  --t-body-30: 30px;
+  --t-body-28: 28px;
+  --t-body-26: 26px;
+  --t-body-24: 24px;
+
+  /* line-heights */
+  --lh-display: 1.2;   /* @kind font */
+  --lh-tight:   1.2;   /* @kind font */
+  --lh-head:    1.45;  /* @kind font */
+  --lh-body:    1.45;  /* @kind font */
+
+  /* ============ LAYOUT · matches Figma layout-contents grid ============ */
+  --slide-w: 1920px;
+  --slide-h: 1080px;
+  --margin-x: 60px;      /* left/right safe margin (Figma) */
+  --content-top: 60px;   /* content top margin */
+  --content-bottom: 120px; /* content stops 40px above the footer rule (y=960) */
+  --grid-cols: 6;        /* @kind other */ /* 6-column grid */
+  --col-w: 275px;        /* each column */
+  --gutter: 30px;        /* gutter between columns */
+  --footer-h: 80px;      /* footer zone height; rule sits at its top (y=1000) */
+  --radius: 2px;         /* chips / swatches — near-square */
+  --r-bar: 10px;         /* chart bars, gantt bars, small chips */
+  --r-block: 20px;       /* mosaic & large card-like content blocks */
+  --r-pill: 999px;       /* full pill — hub labels, capsule chips */
+  --r-circle: 50%;       /* circles — donut, dots, hub, legend */
+}
+
+/* ============ SEMANTIC TEXT CLASSES ============ */
+.dm-display { font-family: var(--font-kr); font-weight: 700; font-size: var(--t-display-100); line-height: var(--lh-display); color: var(--fg-1); letter-spacing: -0.01em; }
+.dm-h1 { font-family: var(--font-kr); font-weight: 700; font-size: var(--t-h-42); line-height: var(--lh-head); color: var(--fg-1); letter-spacing: -0.01em; }
+.dm-h2 { font-family: var(--font-kr); font-weight: 700; font-size: var(--t-h-34); line-height: var(--lh-head); color: var(--fg-1); letter-spacing: -0.01em; }
+.dm-sub { font-family: var(--font-kr); font-weight: 600; font-size: var(--t-sub-28); line-height: var(--lh-head); color: var(--fg-1); letter-spacing: -0.01em; }
+.dm-body { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-28); line-height: var(--lh-body); color: var(--fg-1); letter-spacing: -0.005em; }
+.dm-body-sm { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-24); line-height: var(--lh-body); color: var(--fg-2); }
+.dm-num { font-family: var(--font-num); font-weight: 500; font-style: italic; letter-spacing: -0.01em; }   /* page numbers */
+.dm-latin { font-family: var(--font-num); font-weight: 700; letter-spacing: -0.01em; }  /* THANK YOU / latin display */

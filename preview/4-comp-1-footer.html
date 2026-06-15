@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- @dsCard group="4 · Components" name="Footer bar" subtitle="1920px spec · scaled to fit" viewport="700x200" --><html lang="ko"><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<link rel="stylesheet" href="_card.css"/>
+<title>Footer</title>
+<style>
+  .fb-wrap { width: 656px; height: 56px; overflow: hidden; }
+  /* true 1920-wide footer band, scaled to card width (656/1920 = 0.34167) */
+  .fb-board {
+    width: 1920px; height: 164px; position: relative; background: var(--dove);
+    transform: scale(0.34167); transform-origin: top left;
+  }
+  .fb-rule { position: absolute; left: 60px; right: 60px; top: 40px; height: 1px; background: var(--ink); }
+  .fb-logo { position: absolute; left: 60px; top: 66px; height: 28px; }
+  .fb-chapter { position: absolute; left: 975px; top: 68px;
+    font-family: var(--font-kr); font-weight: 600; font-size: 26px; line-height: 1; white-space: nowrap; }
+  .fb-page { position: absolute; right: 60px; top: 64px;
+    font-family: var(--font-num); font-weight: 500; font-style: italic; font-size: 30px; line-height: 1; }
+</style></head><body>
+<div class="wrap"><div class="lbl">Footer bar · drawn at 1920px, scaled to fit</div>
+<div class="fb-wrap">
+  <div class="fb-board">
+    <div class="fb-rule"></div>
+    <img class="fb-logo" src="../assets/Dreamus-logo-black.svg" alt="Dreamus" />
+    <div class="fb-chapter">01 섹션/챕터 타이틀 영역입니다</div>
+    <div class="fb-page">01</div>
+  </div>
+</div>
+<div class="cap">@1920×1080 · side margin <strong>60px</strong> · 1px rule at <strong>y=1000</strong> (80px zone) · logo h<strong>28</strong> left · chapter <strong>26</strong>px SemiBold, left-aligned from <strong>x=975</strong> (center) · page no. <strong>30</strong>px italic right.</div></div></body></html>
