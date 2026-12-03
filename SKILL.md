@@ -7,7 +7,8 @@ user-invocable: true
 Read `README.md` in this skill first, then explore the other files. It covers the brand
 context, **content fundamentals** (Korean-first, "we" voice, no emoji), **visual
 foundations** (black/white + Dove canvas, lilac/mint/yellow accents, flat — no shadows,
-2px max radius), and **iconography** (there isn't an icon set — type, color blocks and
+2px max radius), the **type hierarchy, alignment and layout rules** (128px margins, title 60,
+body 32, nothing under 26px), and **iconography** (there isn't an icon set — type, color blocks and
 hairlines do the work).
 
 Key files:

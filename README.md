@@ -66,9 +66,10 @@ How copy is written in this system.
   Black + white still carry ~90% of the surface area.
 - **Type.** Two families only. **Pretendard** (Korean + Latin body/display) at Bold for
   display/headings, SemiBold for subheads, Regular for body. **Instrument Sans** for Latin
-  display words, numerals, and page numbers (page no. = Medium *italic*). Display
-  line-height is tight (1.12); body is airy (1.5); letter-spacing pulls in slightly
-  (−0.01em) on large type.
+  display words, numerals, and page numbers (page no. = Medium *italic*). Sizes follow the
+  **role scale** below (display 96 · title 60 · lead 34 · h3 40 · body 32 · label 32 ·
+  chip 30 · note 26); nothing on a slide is smaller than **26px**. Display line-height 1.1,
+  title 1.22, lead 1.4, body 1.45; letter-spacing −0.02em on display and titles.
 - **Backgrounds.** Three modes: (1) **Dove flat** — the default content canvas; (2) **solid
   black** covers; (3) **full-bleed cover photography** — concert/artist photos washed in a
   single accent. No repeating patterns, no illustration.
@@ -84,15 +85,15 @@ How copy is written in this system.
   **A = lilac** (#IP #기획사 #레이블 #음원유통 #팬덤 #MD), **B = mint** (#공연 #글로벌 #투자 #제휴),
   **C = yellow** (#플랫폼 #서비스). Sharp fronts are `bg_Cover-A/B/C`; blurred inners are
   `bg_EOD-A/B/C`.
-- **Layout.** A 1920×1080 board on a **6-column grid** measured from the Figma
-  *layout-contents* frames: **60px side margins**, **6 columns of 275px**, **30px gutters**
-  (60 + 6×275 + 5×30 + 60 = 1920). Content has a **60px top margin** and stops **40px above
-  the footer rule** (y=960); body/lead sets at
-  **~30px** (line-height 1.45); the content title is **80px** Pretendard Bold (line-height
-  1.25). A persistent **footer** sits with its **1px rule at y=1000** (80px from the bottom):
-  wordmark left, optional chapter title centered, italic page number right. Covers/EOD drop
-  the rule and instead pin a tag chip, a right-aligned meta block, and a date line on the
-  right. Use `.c-grid` + `.col-span-N` helpers in `slides/slide.css` to lay content on the grid.
+- **Layout.** A 1920×1080 board with **128px margins** on the left, right and top: the
+  content box is **1664×792** (x 128→1792, y 128→920). It carries a **6-column grid**
+  (32px gutters, ≈251px columns). The **head always starts at y=128**; nothing but the
+  footer goes below **y=920**. The **footer** is one row: a 1px rule at **y=960**, then
+  wordmark left, chapter title centered, italic page number right, the row ending 64px above
+  the bottom. Covers/EOD drop the rule and pin wordmark, chips and date to the same 128px
+  margins and the 64px bottom line. Use `.c-grid` + `.col-span-N` helpers in
+  `slides/slide.css` to lay content on the grid. Full rules: **"Type hierarchy, alignment
+  and layout rules"** below.
 - **Corners & borders.** Near-square. Max radius is **2px** (swatches); chips and cards are
   hard-cornered. Dividers and column separators are **1px solid ink** hairlines. Column
   cards get an **8px accent bar** along the bottom.
@@ -183,9 +184,9 @@ and any of the N drops into any of the 3. (The per-slide examples in `index.html
 
 | Format | Head | Content area | Use when |
 |---|---|---|---|
-| **A** | `.c-head` — title + lead, **full width**, top | `.c-area` (full width, `top:330`) | the component wants the whole width |
-| **B** | `.c-head--split` — title left 3-col / lead right 3-col (add `.c-lead--top` to the lead so its first line aligns with the big title) | `.c-area` (full width, `top:330`) | head is short, component is full-width below |
-| **C** | `.c-head--24` — title+lead stacked in **left 2 cols** | `.c-area--24` (right 4 cols) | component sits beside the text |
+| **A** | `.c-head` — kicker + title + lead, **full width**, top | `.c-area` (full width, `top:380`; `.c-area--short` = 300 when there is no lead) | the component wants the whole width |
+| **B** | `.c-head--split` — title left 3-col / lead right 3-col (add `.c-lead--top` to the lead so its first line sits on the title's first line; a kicker spans both) | `.c-area` (full width, `top:380`) | head is short, component is full-width below |
+| **C** | `.c-head--24` — kicker+title+lead stacked in **left 2 cols** | `.c-area--24` (right 4 cols, y 128→920) | component sits beside the text |
 
 #### The Component axis — author each in two responsive forms
 
@@ -199,7 +200,7 @@ forms so it works in A, B and C.
 
 | | A / B | C |
 |---|---|---|
-| **Content area** | height **variable** — grows as the head shrinks (set `.c-area top:` to clear the head: ~330 for a 1-line A head, ~420 for a taller/split B head) | **fixed** (right 4 cols, `top:60` → `bottom:120`) |
+| **Content area** | height **variable** — starts 48px below the head (`--area-top` 380 for kicker + 1-line title + lead, `--area-top-short` 300 without a lead; a 2-line title adds ~74px), ends at y=920 | **fixed** (right 4 cols, y 128 → 920) |
 | **Component spans** | full **width** | full **height** |
 | **If smaller than area** | shorter than the area → **centered vertically** | narrower than the area → aligned to the **right edge** |
 
@@ -213,7 +214,7 @@ automatically — don't hard-pin it.
 
 | Component | Class(es) | Notes |
 |---|---|---|
-| Timeline | `.tl` | horizontal milestone axis; min text 24px |
+| Timeline | `.tl` | horizontal milestone axis; min text 26px |
 | Donut chart | `.chart-donut` | ring; hole carries headline figure. accent or single-hue |
 | Pie chart | `.chart-pie` | **solid**; number size ∝ slice, placed at each slice's centroid. accent or mono |
 | Horizontal bars | `.hbars` / `.hbar` | track tint + solid fill; labels share one bottom baseline |
@@ -224,7 +225,7 @@ automatically — don't hard-pin it.
 | Solution circles | `.s-circles` / `.s-circle` | 2–5 accent circles, centered label+title+desc |
 | Text bands | `.t-bands` / `.t-band` | 2–5 stair-stepped text bars, accent fills, bold via `<strong>` |
 | Trend curve (추이 그래프) | `.trend` | smooth **dashed** line + lilac area over a month axis; focus on the *trend*, not exact values. Highlight points = yellow chip + stalk + ringed dot |
-| Line table | `.ltable` (`.lt-cat` bold cell, `--tight` for 90px rows; wrap N single-col `.ltable`s in `.lt-cols` for a multi-column table with **independent per-column dividers**) | row-divider-only table; all text 30px, category/header bold; row height 100px (→90 if tight); fills full width. **Keep each cell to one line** — shorten the copy rather than wrap; `.ltable--1line` clamps as a safety net |
+| Line table | `.ltable` (`.lt-cat` bold cell, `--tight` for 90px rows; wrap N single-col `.ltable`s in `.lt-cols` for a multi-column table with **independent per-column dividers**) | row-divider-only table; all text 32px (body), category/header bold; row height 100px (→90 if tight); fills full width. **Keep each cell to one line** — shorten the copy rather than wrap; `.ltable--1line` clamps as a safety net |
 
 Numerals default to **medium**; bump one step (`*--hi`) only for a single, deliberately-
 emphasised figure. Component corners follow a **radius scale**: `--radius` 2px (chip/swatch),
@@ -232,7 +233,7 @@ emphasised figure. Component corners follow a **radius scale**: `--radius` 2px (
 `--r-circle` 50% (dots/donut/hub). See the "Radius scale" card.
 
 > **Type-scale exception — data figures are intentionally variable.** Chart text and chrome sit
-> on the scale (24–120). The big **data numbers** in stat mosaic (`.mz__num` 80–220) and pie
+> on the scale (26–120). The big **data numbers** in stat mosaic (`.mz__num` 80–220) and pie
 > labels (`.chart-pie__lbl`) are deliberately sized *in proportion to their value*, so they are
 > an accepted exception to the fixed scale — do not normalise them to a scale step.
 
@@ -272,6 +273,82 @@ per-slide rather than reaching for a component:
 
 Keep them flat (no shadows beyond a soft pill shadow), accents as flat fills, arrows dashed in
 an accent, labels in Pretendard Bold. They live in the normal A/B/C content area.
+
+---
+
+## Type hierarchy, alignment and layout rules
+
+These rules come from the finished *Sound Cartridge* proposal deck (v5) and replace the
+earlier 60px-margin / 80px-title values. Tokens live in `colors_and_type.css`
+(`--fs-*`, layout block); the slide chrome in `slides/slide.css` reads them.
+
+### 1. Type hierarchy: one role, one size
+
+| Role | Token | Size | Weight · line-height | Use |
+|---|---|---|---|---|
+| Display | `--fs-display` | 96 (range 84–120) | Bold · 1.1 | cover / inner-cover title, statement slide, THANK YOU |
+| Title | `--fs-title` | **60** | Bold · 1.22 · −0.02em | every content-slide title, one size deck-wide |
+| Lead | `--fs-lead` | 34 | Medium · 1.4 · `--fg-2` | one sentence under the title |
+| H3 | `--fs-h3` | 40 | Bold · 1.3 | card / block / column title |
+| Body | `--fs-body` | **32** | Regular · 1.45 | body, list items, table cells, card text |
+| Label | `--fs-label` | 32 | Bold / SemiBold | kicker, band key, list header, category cell |
+| Chip | `--fs-chip` | 30 | Bold · 1.2 | chips, tags, image captions, legend |
+| Note | `--fs-note` | **26 (floor)** | Regular | footer, source line, footnote, speaker-facing hints |
+| Numerals | `--fs-num-lg` | 72 (in cards) | Instrument Sans Medium | step numbers, stats; data figures may scale with value |
+
+- **Nothing is smaller than 26px.** If copy does not fit, cut words or split the slide; never
+  shrink type below its role.
+- **Emphasise with weight or color, never with a new size.** A bold word inside body stays 32.
+- Labels and secondary lines use `--fg-2` (grey-700); headings and body use ink.
+- Latin words and numerals inside Korean lines stay in Pretendard; Instrument Sans is for
+  standalone numerals, chips, page numbers and Latin display words.
+
+### 2. The head (every content slide)
+
+1. **Kicker**: `.c-kicker`: chapter number (Instrument Sans 34) + `chapter / topic` (32 Bold,
+   `--fg-2`), e.g. `03  제품 구성 / 작동 방식`. Same chapter number on every slide of a chapter.
+2. **Title**: 60px, one or two lines, a full sentence that states the slide's point.
+3. **Lead**: optional, 34px, **max 3 lines** (≤2 preferred). Longer copy belongs in the body.
+
+Kicker → title → lead are **16px** apart; the content area starts **48px** below the head.
+The head is **always pinned at the top margin (y=128), left-aligned**, never vertically centred
+with the body, so it does not jump between slides.
+
+### 3. Alignment
+
+- **One left edge.** Kicker, title, lead, body and footer all start at x=128 (C layout: the
+  right block starts on its own column line, x≈709).
+- **Captions sit on their object.** A caption under an image or a product is centred on that
+  object, not on an even grid; numbered markers on a photo match the numbered list beside it.
+- **Lists:** number column fixed width, text left-aligned, rows separated by hairlines or a
+  steady 16–20px gap; every row of one list uses the same markup.
+- **Line breaks:** Korean wraps by word (`word-break: keep-all`); add a manual `<br>` to balance
+  two-line titles or captions, never leave a one-word last line.
+- **Footer row:** source / note text left (26px), page number right; chapter title centred.
+  Slides with a source line put it in the footer row, not floating above it.
+- **Repeat positions.** Slides of one kind share the same markup and coordinates (head, image
+  box, caption row), so paging through the deck shows nothing hopping.
+
+### 4. Layout composition
+
+| Pattern | Geometry inside 1664×792 | Use |
+|---|---|---|
+| Cover split | text block 640 wide left, image 960×640 right, 64 gap, vertically centred | cover, statement |
+| Image + list (B) | image ≈ 740–900 wide left, list right, `--gap-row` 48 | how-it-works, summary |
+| Half-bleed (C variant) | photo bleeds the right half (960×1080), text column 720 at x=128 | product detail with numbered markers |
+| 3-up | three equal tiles, `--gap-3` 32, caption chip on each tile | variants, A/B/C comparisons |
+| Full-width image + caption row | image 1664 wide, captions under each object | line-ups, before/after |
+| Cards + band | equal cards (`--pad-card` 40–48) filling the area, one full-width band below | roles, value statement |
+| 4 steps + band | four columns, `--gap-4` 24, accent bar or number on each, band below | process, next steps |
+| Closing | centred image 900×600 + display line + one meta line | thank-you |
+
+- **Fill the area.** A component fills ≈70%+ of the content area; leftover space goes to
+  `justify-content: space-between` or a spacer, never to an empty bottom third.
+- **One idea per slide.** Turn bullet lists into cards, steps, tables or a big number.
+- **Gaps:** 48 between image and text, 32 between 3-up items, 24 between 4-up items, 16–20
+  inside lists, 40–48 card padding. Touching boxes share one hairline.
+- **Images:** photos `object-fit: cover`, rounded with the block radius; diagrams and screenshots
+  `contain`. Product shots keep the product large; atmosphere is secondary.
 
 ---
 
