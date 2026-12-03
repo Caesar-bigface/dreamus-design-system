@@ -89,46 +89,68 @@
   --rule:        var(--line-w) solid var(--line-ink);   /* the standard hairline rule */
   --rule-soft:   var(--line-w) solid var(--line-soft);  /* subtle card edge */
 
-  /* ============ TYPE SCALE (px @ 1920×1080 canvas) ============ */
-  /* DISPLAY · cover / section = Pretendard Bold */
-  --t-display-120: 120px;  /* hero / cover title */
+  /* ============ TYPE SCALE (px @ 1920×1080 canvas) · v5 hierarchy ============ */
+  /* One role = one size. Emphasise with weight or color, never a new size.
+     Minimum anywhere on a slide is --fs-note (26px). */
+  --fs-display: 96px;  /* cover / hero / statement (range 84–120) */
+  --fs-title:   60px;  /* content slide title · Bold · lh 1.22 */
+  --fs-lead:    34px;  /* subtitle under the title · Medium · lh 1.4 · fg-2 */
+  --fs-h3:      40px;  /* card / block title · Bold · lh 1.25 */
+  --fs-body:    32px;  /* body, list items, table cells · Regular · lh 1.45 */
+  --fs-label:   32px;  /* kicker, band key, list header · Bold/SemiBold */
+  --fs-chip:    30px;  /* chips, tags, image captions, legend */
+  --fs-note:    26px;  /* footer, source, footnote — the floor */
+  --fs-num-lg:  72px;  /* step / stat numerals in cards (Instrument Sans) */
+
+  /* legacy numeric tokens — kept so older files still resolve.
+     Prefer the role tokens above; values here follow the new floor. */
+  --t-display-120: 120px;
   --t-display-100: 100px;
-  --t-display-80:  80px;
+  --t-display-80:  84px;
   --t-display-60:  60px;
-  /* CONTENT TITLE · Pretendard Bold (content title 80px, lh 1.25) */
-  --t-title-88: 88px;      /* large display title */
-  --t-title-64: 64px;      /* compact content title */
-  /* HEADING · Pretendard Bold */
-  --t-h-42: 42px;
-  --t-h-38: 38px;
+  --t-title-88: 84px;
+  --t-title-64: 60px;
+  --t-h-42: 40px;
+  --t-h-38: 40px;
   --t-h-34: 34px;
-  /* SUBHEAD · Pretendard SemiBold */
-  --t-sub-30: 30px;
-  --t-sub-28: 28px;
-  --t-sub-26: 26px;
-  --t-sub-24: 24px;
-  /* BODY · Pretendard Regular / Medium (body/lead 30px, lh 1.45) */
-  --t-body-30: 30px;
-  --t-body-28: 28px;
-  --t-body-26: 26px;
-  --t-body-24: 24px;
+  --t-sub-30: 32px;
+  --t-sub-28: 32px;
+  --t-sub-26: 30px;
+  --t-sub-24: 26px;
+  --t-body-30: 32px;
+  --t-body-28: 32px;
+  --t-body-26: 30px;
+  --t-body-24: 26px;
 
   /* line-heights */
-  --lh-display: 1.2;   /* @kind font */
+  --lh-display: 1.1;   /* @kind font */ /* display 84–120 */
+  --lh-title:   1.22;  /* @kind font */ /* content title */
   --lh-tight:   1.2;   /* @kind font */
-  --lh-head:    1.45;  /* @kind font */
+  --lh-lead:    1.4;   /* @kind font */
+  --lh-head:    1.3;   /* @kind font */ /* h3, labels */
   --lh-body:    1.45;  /* @kind font */
 
-  /* ============ LAYOUT · matches Figma layout-contents grid ============ */
+  /* ============ LAYOUT · proposal-deck grid (v5 rules) ============ */
   --slide-w: 1920px;
   --slide-h: 1080px;
-  --margin-x: 60px;      /* left/right safe margin (Figma) */
-  --content-top: 60px;   /* content top margin */
-  --content-bottom: 120px; /* content stops 40px above the footer rule (y=960) */
+  --margin-x: 128px;     /* left/right safe margin → content width 1664px */
+  --content-w: 1664px;   /* 1920 − 2 × 128 */
+  --content-top: 128px;  /* top margin: the head always starts here */
+  --content-end: 920px;  /* nothing but the footer goes below y=920 */
+  --content-bottom: 160px; /* = 1080 − 920 */
   --grid-cols: 6;        /* @kind other */ /* 6-column grid */
-  --col-w: 275px;        /* each column */
-  --gutter: 30px;        /* gutter between columns */
-  --footer-h: 80px;      /* footer zone height; rule sits at its top (y=1000) */
+  --gutter: 32px;        /* gutter between columns */
+  --col-w: calc((var(--content-w) - 5 * var(--gutter)) / 6); /* ≈250.7px */
+  --head-gap: 16px;      /* kicker → title → lead */
+  --head-to-area: 48px;  /* head → content area */
+  --area-top: 380px;     /* content area top under a kicker + 1-line title + lead */
+  --area-top-short: 300px; /* content area top under a kicker + 1-line title, no lead */
+  --gap-row: 48px;       /* image ↔ text, block ↔ block in a row */
+  --gap-3: 32px;         /* 3-up cards / images */
+  --gap-4: 24px;         /* 4-up columns */
+  --pad-card: 44px;      /* card inner padding (40–48) */
+  --footer-top: 960px;   /* footer rule y; text row ends at y=1016 (64px from bottom) */
+  --footer-h: 120px;     /* footer zone: 960 → 1080 */
   --radius: 2px;         /* chips / swatches — near-square */
   --r-bar: 10px;         /* chart bars, gantt bars, small chips */
   --r-block: 20px;       /* mosaic & large card-like content blocks */
@@ -137,11 +159,14 @@
 }
 
 /* ============ SEMANTIC TEXT CLASSES ============ */
-.dm-display { font-family: var(--font-kr); font-weight: 700; font-size: var(--t-display-100); line-height: var(--lh-display); color: var(--fg-1); letter-spacing: -0.01em; }
-.dm-h1 { font-family: var(--font-kr); font-weight: 700; font-size: var(--t-h-42); line-height: var(--lh-head); color: var(--fg-1); letter-spacing: -0.01em; }
-.dm-h2 { font-family: var(--font-kr); font-weight: 700; font-size: var(--t-h-34); line-height: var(--lh-head); color: var(--fg-1); letter-spacing: -0.01em; }
-.dm-sub { font-family: var(--font-kr); font-weight: 600; font-size: var(--t-sub-28); line-height: var(--lh-head); color: var(--fg-1); letter-spacing: -0.01em; }
-.dm-body { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-28); line-height: var(--lh-body); color: var(--fg-1); letter-spacing: -0.005em; }
-.dm-body-sm { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-24); line-height: var(--lh-body); color: var(--fg-2); }
+.dm-display { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-display); line-height: var(--lh-display); color: var(--fg-1); letter-spacing: -0.02em; }
+.dm-title { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-title); line-height: var(--lh-title); color: var(--fg-1); letter-spacing: -0.02em; }
+.dm-lead { font-family: var(--font-kr); font-weight: 500; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--fg-2); }
+.dm-h1, .dm-h3 { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-h3); line-height: var(--lh-head); color: var(--fg-1); letter-spacing: -0.01em; }
+.dm-h2, .dm-label { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-label); line-height: var(--lh-head); color: var(--fg-1); letter-spacing: -0.01em; }
+.dm-sub { font-family: var(--font-kr); font-weight: 600; font-size: var(--fs-label); line-height: var(--lh-head); color: var(--fg-1); letter-spacing: -0.01em; }
+.dm-body { font-family: var(--font-kr); font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg-1); letter-spacing: -0.005em; }
+.dm-chip { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-chip); line-height: 1.2; }
+.dm-body-sm, .dm-note { font-family: var(--font-kr); font-weight: 400; font-size: var(--fs-note); line-height: var(--lh-body); color: var(--fg-2); }
 .dm-num { font-family: var(--font-num); font-weight: 500; font-style: italic; letter-spacing: -0.01em; }   /* page numbers */
 .dm-latin { font-family: var(--font-num); font-weight: 700; letter-spacing: -0.01em; }  /* THANK YOU / latin display */

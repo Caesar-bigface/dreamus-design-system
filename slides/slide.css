@@ -32,9 +32,9 @@
 .slide__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .slide > *:not(.slide__bg) { position: relative; z-index: 1; }
 
-/* ================= FOOTER · rule at y=1000 (80px from bottom) ================= */
+/* ================= FOOTER · rule at y=960, one 26px row ending 64px above the bottom ================= */
 .slide > .dm-footer {
-  position: absolute; left: var(--margin-x); width: 1800px; top: 1000px;
+  position: absolute; left: var(--margin-x); width: var(--content-w); top: var(--footer-top);
   height: var(--footer-h);
 }
 .dm-footer__rule {
@@ -42,13 +42,13 @@
 }
 .is-black .dm-footer__rule { background: var(--line-on-dark); }
 .dm-logo { height: 28px; width: auto; display: block; }
-.dm-footer .dm-logo { position: absolute; left: 0; top: 26px; }
+.dm-footer .dm-logo { position: absolute; left: 0; top: 28px; }
 .dm-footer__chapter {
-  position: absolute; left: 915px; top: 28px;
-  font-family: var(--font-kr); font-weight: 600; font-size: 26px; line-height: 1; white-space: nowrap;
+  position: absolute; left: 50%; transform: translateX(-50%); top: 30px;
+  font-family: var(--font-kr); font-weight: 600; font-size: var(--fs-note); line-height: 1; white-space: nowrap;
 }
 .dm-footer__page {
-  position: absolute; left: 1700px; width: 100px; text-align: right; top: 24px;
+  position: absolute; right: 0; width: 120px; text-align: right; top: 26px;
   font-family: var(--font-num); font-weight: 500; font-style: italic; font-size: 30px; line-height: 1;
 }
 
@@ -57,11 +57,11 @@
 .cover-front, .cover-inner { --cv-accent: var(--lilac); }
 .cover-front.theme-b, .cover-inner.theme-b { --cv-accent: var(--mint); }
 .cover-front.theme-c, .cover-inner.theme-c { --cv-accent: var(--yellow); }
-.cover-front .dm-logo, .cover-inner .dm-logo { position: absolute; left: var(--margin-x); bottom: 60px; height: 34px; }
+.cover-front .dm-logo, .cover-inner .dm-logo { position: absolute; left: var(--margin-x); bottom: 64px; height: 34px; }
 
 /* --- FRONT COVER: sharp full-bleed image (slogan is baked into the art) --- */
 .cover-front .cf__doctype {
-  position: absolute; right: var(--margin-x); top: 70px;
+  position: absolute; right: var(--margin-x); top: 64px;
   font-family: var(--font-num); font-weight: 700; font-size: 34px; letter-spacing: -0.01em;
   color: var(--paper); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px;
 }
@@ -73,7 +73,7 @@
               linear-gradient(0deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 40%);
 }
 .cover-inner .ci__title {
-  position: absolute; left: var(--margin-x); top: 80px; margin: 0; max-width: 1500px;
+  position: absolute; left: var(--margin-x); top: var(--content-top); margin: 0; max-width: 1500px;
   font-family: var(--font-kr); font-weight: 700; font-size: 120px; line-height: var(--lh-display);
   letter-spacing: -0.01em; color: var(--cv-accent);
 }
@@ -86,41 +86,43 @@
 }
 .cover-inner .ci__pov {
   position: absolute; right: var(--margin-x); top: 700px; text-align: right; max-width: 1180px;
-  font-family: var(--font-kr); font-weight: 400; font-size: 30px; line-height: 1.45; color: var(--paper);
+  font-family: var(--font-kr); font-weight: 400; font-size: var(--fs-body); line-height: 1.45; color: var(--paper);
 }
 .cover-inner .ci__date {
   position: absolute; right: var(--margin-x); top: 884px; text-align: right;
-  font-family: var(--font-kr); font-weight: 600; font-size: 28px; letter-spacing: -0.01em; color: var(--paper);
+  font-family: var(--font-kr); font-weight: 600; font-size: var(--fs-chip); letter-spacing: -0.01em; color: var(--paper);
 }
 
 /* ================= COVER / EOD chrome (front/inner + thank-you) ================= */
 .cover .cover__date {
-  position: absolute; right: var(--margin-x); bottom: 90px; text-align: right;
+  position: absolute; right: var(--margin-x); bottom: 64px; text-align: right;
   font-family: var(--font-num); font-weight: 500; font-size: 30px; letter-spacing: -0.01em;
 }
-.cover .dm-logo { position: absolute; left: var(--margin-x); bottom: 70px; height: 32px; }
+.cover .dm-logo { position: absolute; left: var(--margin-x); bottom: 64px; height: 32px; }
 
 /* ================= CONTENT primitives ================= */
-/* content area: 60px sides, 64px top, clears footer at bottom */
+/* content area: 128px sides, 128px top, ends at y=920 */
 .c-pad { position: absolute; inset: 0; padding: var(--content-top) var(--margin-x) var(--content-bottom); }
 
-/* 6-column grid (275px cols, 30px gutters) — use .col-span-N children */
-.c-grid { display: grid; grid-template-columns: repeat(6, var(--col-w)); column-gap: var(--gutter); }
+/* 6-column grid (≈251px cols, 32px gutters inside 1664px) — use .col-span-N children */
+.c-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); }
 .col-span-1 { grid-column: span 1; } .col-span-2 { grid-column: span 2; }
 .col-span-3 { grid-column: span 3; } .col-span-4 { grid-column: span 4; }
 .col-span-5 { grid-column: span 5; } .col-span-6 { grid-column: span 6; }
 
-.c-eyebrow { font-family: var(--font-num); font-weight: 700; font-size: 30px; letter-spacing: -0.01em; color: var(--ink); }
-.c-title { font-family: var(--font-kr); font-weight: 700; font-size: 80px; line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
-.c-title--md { font-size: var(--t-title-64); }
-.c-lead { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-30); line-height: 1.45; color: var(--fg-1); }
-.c-body { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-30); line-height: 1.45; }
+.c-eyebrow { font-family: var(--font-num); font-weight: 700; font-size: var(--fs-label); letter-spacing: -0.01em; color: var(--ink); }
+/* kicker: chapter number + "chapter / topic" — first line of every content head */
+.c-kicker { display: flex; align-items: baseline; gap: 14px; margin: 0; font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-label); line-height: 1.3; color: var(--fg-2); }
+.c-kicker__no { font-family: var(--font-num); font-weight: 500; font-size: 34px; color: var(--ink); }
+.c-title { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.02em; margin: 0; }
+.c-title--md { font-size: var(--fs-title); } /* legacy alias: titles are one size now */
+.c-lead { font-family: var(--font-kr); font-weight: 500; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--fg-2); margin: 0; }
+.c-body { font-family: var(--font-kr); font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); }
 
 /* ================= CONTENT layout (title + lead + content area) ================= */
-/* content area = ≥80px below the lead, ≥40px above the footer rule (y=1000 → bottom 960) */
-.slide > .c-head { position: absolute; left: calc(var(--margin-x) - 5px); right: var(--margin-x); top: var(--content-top); }
-.c-head .c-title { font-size: 80px; line-height: 1.25; }
-.c-head .c-lead { margin-top: 22px; font-weight: 400; }
+/* head at the top margin (y=128): kicker → title → lead, 16px apart. content area 48px below the head, ends at y=920 */
+.slide > .c-head { position: absolute; left: var(--margin-x); right: var(--margin-x); top: var(--content-top); display: flex; flex-direction: column; gap: var(--head-gap); }
+.c-head .c-title { font-size: var(--fs-title); line-height: var(--lh-title); }
 /* ===== CONTENT PLACEMENT MATRIX =====================================
    A/B : content-area height is VARIABLE (grows as the head shrinks).
          Component spans FULL WIDTH; if shorter than the area it is
@@ -130,32 +132,34 @@
          → flex row, justify-content:flex-end, children height:100%.
    =================================================================== */
 .slide > .c-area {
-  position: absolute; left: var(--margin-x); right: var(--margin-x); top: 330px; bottom: 120px;
+  position: absolute; left: var(--margin-x); right: var(--margin-x); top: var(--area-top); bottom: var(--content-bottom);
   display: flex; flex-direction: column; justify-content: center; align-items: stretch;
 }
+.slide > .c-area--short { top: var(--area-top-short); }   /* head without a lead */
 .slide > .c-area > * { width: 100%; }   /* full width; natural height → centered when shorter */
 
 /* B type (3:3) — title left 3col, lead right 3col, content area below */
-.slide > .c-head--split { position: absolute; left: calc(var(--margin-x) - 5px); right: var(--margin-x); top: var(--content-top);
-  display: grid; grid-template-columns: 885px 885px; column-gap: 30px; align-items: start; }
-.c-head--split .c-title { font-size: 80px; line-height: 1.25; }
-.c-head--split .c-lead { font-weight: 400; }
-.c-head--split .c-lead--top { margin-top: 6px; }   /* align lead 1st line visual-top with the big title */
-.c-split2 { display: grid; grid-template-columns: 885px 885px; column-gap: 30px; height: 100%; }
+.slide > .c-head--split { position: absolute; left: var(--margin-x); right: var(--margin-x); top: var(--content-top);
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); align-items: start; }
+.c-head--split .c-kicker { grid-column: 1 / -1; margin-bottom: var(--head-gap); }
+.c-head--split .c-title { font-size: var(--fs-title); line-height: var(--lh-title); }
+.c-head--split .c-lead--top { margin-top: 10px; }   /* lead's first line sits on the title's first line */
+.c-split2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap-row); height: 100%; }
 .c-split2 > * { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* C type (2:4) — title+lead stacked in left 2col (top-aligned, 60px gap), content in right 4col */
-.slide > .c-head--24 { position: absolute; left: calc(var(--margin-x) - 5px); top: var(--content-top); width: 580px; }
+/* C type (2:4) — kicker+title+lead stacked in left 2col, content in right 4col (both from y=128) */
+.slide > .c-head--24 { position: absolute; left: var(--margin-x); top: var(--content-top); width: calc(2 * var(--col-w) + var(--gutter));
+  display: flex; flex-direction: column; gap: var(--head-gap); }
 /* .c-r4 = legacy alias of .c-area--24 (same right-4col box, full-height children, right-aligned) */
 .slide > .c-r4 {
-  position: absolute; left: 670px; right: var(--margin-x); top: var(--content-top); bottom: 120px;
+  position: absolute; left: calc(var(--margin-x) + 2 * var(--col-w) + 2 * var(--gutter)); right: var(--margin-x); top: var(--content-top); bottom: var(--content-bottom);
   display: flex; flex-direction: row; justify-content: flex-end; align-items: stretch;
 }
 .c-r4 > * { height: 100%; }
-.c-head--24 .c-title { font-size: 80px; line-height: 1.25; }
-.c-head--24 .c-lead { font-weight: 400; margin-top: 60px; }
+.c-head--24 .c-title { font-size: var(--fs-title); line-height: var(--lh-title); }
+.c-head--24 .c-lead { margin-top: 8px; }
 .slide > .c-area--24 {
-  position: absolute; left: 670px; right: var(--margin-x); top: var(--content-top); bottom: 120px;
+  position: absolute; left: calc(var(--margin-x) + 2 * var(--col-w) + 2 * var(--gutter)); right: var(--margin-x); top: var(--content-top); bottom: var(--content-bottom);
   display: flex; flex-direction: row; justify-content: flex-end; align-items: stretch;
 }
 .c-area--24 > * { height: 100%; }   /* full height; natural width → right-aligned when narrower */
@@ -184,7 +188,7 @@
 }
 .mz--white { box-shadow: inset 0 0 0 var(--line-w) var(--line-soft); }
 .mz__num { font-family: var(--font-num); font-weight: 500; line-height: .9; color: var(--ink); letter-spacing: -0.01em; }
-.mz__cat { font-family: var(--font-kr); font-weight: 500; font-size: 30px; line-height: 1.25; color: var(--ink); }
+.mz__cat { font-family: var(--font-kr); font-weight: 500; font-size: var(--fs-label); line-height: 1.25; color: var(--ink); }
 .mz__num--hi { font-weight: 700; } /* opt-in: manual emphasis only, NOT applied by default */
 /* number scale by cell size */
 .mz--s1 .mz__num { font-size: 200px; }
@@ -200,16 +204,16 @@
 .s-card { position: relative; background: var(--paper); border-radius: var(--r-block); padding: 48px; display: flex; flex-direction: column; }
 .s-card__chip { position: absolute; top: 40px; right: 40px; border-radius: var(--r-bar); padding: 14px 26px; font-family: var(--font-num); font-weight: 700; font-size: 30px; line-height: 1; color: var(--ink); }
 .s-card__body { margin-top: auto; }
-.s-card__title { font-family: var(--font-kr); font-weight: 700; font-size: 42px; line-height: 1.25; margin: 0; color: var(--ink); }
-.s-card__desc { font-family: var(--font-kr); font-weight: 400; font-size: 28px; line-height: 1.45; margin: 24px 0 0; color: var(--grey-700); }
+.s-card__title { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-h3); line-height: 1.25; margin: 0; color: var(--ink); }
+.s-card__desc { font-family: var(--font-kr); font-weight: 400; font-size: var(--fs-body); line-height: 1.45; margin: 24px 0 0; color: var(--grey-700); }
 
 /* ---- Solution CIRCLES (2–5 accent circles, centered content) ---- */
 .s-circles { display: flex; gap: 40px; width: 100%; height: 100%; align-items: center; justify-content: center; }
 .s-circles > * { flex: 1 1 0; min-width: 0; }
 .s-circle { aspect-ratio: 1 / 1; max-height: 100%; margin: 0 auto; border-radius: 50%; background: var(--lilac); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 56px; box-sizing: border-box; }
 .s-circle__label { font-family: var(--font-num); font-weight: 700; font-size: 30px; line-height: 1; color: var(--ink); text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
-.s-circle__title { font-family: var(--font-kr); font-weight: 700; font-size: 42px; line-height: 1.25; margin: 56px 0 0; color: var(--ink); }
-.s-circle__desc { font-family: var(--font-kr); font-weight: 400; font-size: 28px; line-height: 1.45; margin: 28px 0 0; color: var(--ink); text-wrap: balance; }
+.s-circle__title { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-h3); line-height: 1.25; margin: 56px 0 0; color: var(--ink); }
+.s-circle__desc { font-family: var(--font-kr); font-weight: 400; font-size: var(--fs-body); line-height: 1.45; margin: 28px 0 0; color: var(--ink); text-wrap: balance; }
 
 /* ---- Text BANDS (2–5 stair-stepped text bars, accent fills) ---- */
 /* each band is a rounded bar of body copy, horizontally staggered; bold via <strong> */
@@ -223,7 +227,7 @@
 .t-band:nth-child(3n+3) { width: 72%; margin-left: 28%; }
 
 /* ---- Trend curve (추이 그래프) — smooth dashed line + filled area,
-   focus on the TREND over time, not exact values. SVG plot (1800×470)
+   focus on the TREND over time, not exact values. SVG plot (content width × 470)
    + HTML month axis + HTML data markers (dot, stalk, chip). ---- */
 .trend { position: relative; width: 100%; }
 .trend__plot { display: block; width: 100%; height: auto; overflow: visible; }
@@ -250,7 +254,7 @@
 /* ---- Line table (행 구분선만 있는 표) ---- */
 /* full content width; row height 100px (min 90). header bold, category col bold. */
 .ltable { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.ltable th, .ltable td { text-align: left; font-family: var(--font-kr); font-size: 30px; line-height: var(--lh-body); color: var(--ink); padding: 0 8px; vertical-align: middle; }
+.ltable th, .ltable td { text-align: left; font-family: var(--font-kr); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink); padding: 0 8px; vertical-align: middle; }
 .ltable th { font-weight: 700; height: 70px; border-bottom: var(--rule); }
 .ltable td { height: 100px; border-bottom: var(--rule); font-weight: 400; }
 .ltable tr:last-child td { border-bottom: none; }
@@ -271,7 +275,7 @@
 .ftable { display: flex; flex-direction: column; gap: 16px; width: 100%; max-height: 100%; height: 100%; }
 .ftable__row { display: grid; gap: 20px; flex: 1 1 auto; min-height: 0; }
 .ftable__row--head { flex: 0 0 auto; }
-.ftable__cell { background: var(--paper); border-radius: var(--r-block); padding: 22px 36px; min-height: 0; display: flex; align-items: center; font-family: var(--font-kr); font-weight: 400; font-size: 30px; line-height: 1.45; color: var(--ink); }
+.ftable__cell { background: var(--paper); border-radius: var(--r-block); padding: 22px 36px; min-height: 0; display: flex; align-items: center; font-family: var(--font-kr); font-weight: 400; font-size: var(--fs-body); line-height: 1.45; color: var(--ink); }
 .ftable__cell--cat { font-weight: 700; }
 .ftable__cell--center { justify-content: center; text-align: center; }
 .ftable__row--head .ftable__cell { background: var(--grey-800); color: var(--paper); font-weight: 700; min-height: 0; padding: 22px 36px; }
@@ -284,7 +288,7 @@
 .gantt__grid { position: absolute; top: 0; bottom: 72px; width: 0; border-left: var(--line-w-mid) dashed var(--line-mid); }
 .gantt__wk { position: absolute; bottom: 18px; font-family: var(--font-num); font-weight: 400; font-size: 30px; color: var(--ink); white-space: nowrap; }
 .gantt__bar { position: absolute; height: 88px; border-radius: var(--r-bar); display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-kr); font-weight: 700; font-size: 30px; color: var(--ink); }
+  font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-label); color: var(--ink); }
 .gantt__bar--white { background: var(--paper); box-shadow: inset 0 0 0 var(--line-w) var(--line-soft); }
 
 /* ---- bar charts (track tint + solid fill), brand palette ---- */
@@ -304,7 +308,7 @@
 .col-bar__fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: var(--r-bar); display: flex; flex-direction: column; justify-content: space-between; padding: 30px 28px; box-sizing: border-box; }
 .col-bar__pct { font-family: var(--font-num); font-weight: 500; font-size: 80px; line-height: 1; color: var(--ink); }
 .col-bar__pct--hi { font-weight: 700; } /* opt-in: manual emphasis only, NOT applied by default */
-.col-bar__cat { font-family: var(--font-kr); font-weight: 500; font-size: 30px; line-height: 1; color: var(--ink); }
+.col-bar__cat { font-family: var(--font-kr); font-weight: 500; font-size: var(--fs-label); line-height: 1; color: var(--ink); }
 
 /* pie chart (content component) — like donut but SOLID, and the metric
    number size scales WITH the slice proportion (30% big → 3% tiny).
@@ -325,8 +329,8 @@
 .chart-donut__ring::after { content: ""; position: absolute; inset: 27%; border-radius: 50%; background: var(--dove); }
 .chart-donut__lbl { position: absolute; font-family: var(--font-num); font-weight: 500; font-size: 52px; color: var(--ink); transform: translate(-50%,-50%); }
 /* legend (left column, above footer) */
-.slide > .c-legend { position: absolute; left: var(--margin-x); bottom: 150px; display: flex; flex-wrap: wrap; gap: 40px 56px; max-width: 1150px; }
-.c-legend .legend__item { font-weight: 400; font-size: 24px; }
+.slide > .c-legend { position: absolute; left: var(--margin-x); bottom: var(--content-bottom); display: flex; flex-wrap: wrap; gap: 20px 40px; max-width: calc(2 * var(--col-w) + var(--gutter)); }
+.c-legend .legend__item { font-weight: 400; font-size: var(--fs-chip); }
 
 /* ---- Timeline component (one example of content) ---- */
 .tl { position: absolute; inset: 0; }
@@ -340,8 +344,8 @@
 .tle { position: absolute; left: 0; white-space: nowrap; }            /* event; top set inline */
 .tle__dot { position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%); }
 .tle__dot--ring { width: 18px; height: 18px; background: var(--dove); border: 4px solid var(--ink); box-sizing: border-box; }
-.tle__h { font-family: var(--font-kr); font-weight: 700; font-size: 28px; line-height: 1; margin: 0 0 0 28px; }
-.tle__b { font-family: var(--font-kr); font-weight: 400; font-size: 24px; line-height: 1.4; color: var(--fg-2); margin: 12px 0 0 28px; }
+.tle__h { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-label); line-height: 1; margin: 0 0 0 28px; }
+.tle__b { font-family: var(--font-kr); font-weight: 400; font-size: var(--fs-note); line-height: 1.4; color: var(--fg-2); margin: 12px 0 0 28px; }
 
 /* big page section divider — title top-left, giant bleed numeral bottom-right */
 .slide > .sec__title { position: absolute; left: var(--margin-x); top: var(--content-top); margin: 0;
@@ -353,7 +357,7 @@
    column width pinned to the bottom, columns contiguous (no gutter) */
 .col-grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
 .col { padding: 0 28px 28px; border-left: var(--rule); position: relative; }
-.col__h { font-family: var(--font-kr); font-weight: 700; font-size: 38px; margin: 0 0 24px; }
+.col__h { font-family: var(--font-kr); font-weight: 700; font-size: var(--fs-h3); margin: 0 0 24px; }
 .col__b { font-family: var(--font-kr); font-weight: 400; font-size: var(--t-body-30); line-height: 1.45; }
 .col__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; }
 
@@ -372,22 +376,22 @@
 }
 
 /* --- Type A (≤5): big numerals, label right-aligned (grid: num→col4 right, line+label→col5-6) --- */
-.slide > .ag-a { position: absolute; left: var(--margin-x); right: var(--margin-x); top: var(--content-top); bottom: 120px; }
+.slide > .ag-a { position: absolute; left: var(--margin-x); right: var(--margin-x); top: var(--content-top); bottom: var(--content-bottom); }
 .ag-a__title { position: absolute; left: 0; top: 40px; }
 .ag-a__list { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; }
-.ag-a__row { flex: 1; display: grid; grid-template-columns: 885px 1fr; column-gap: 30px; align-items: center; }
+.ag-a__row { flex: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); align-items: center; }
 .ag-a__no { font-family: var(--font-num); font-weight: 500; font-size: 170px; line-height: 1; letter-spacing: -0.02em; text-align: right; }
 .ag-a__label { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; text-align: right; font-family: var(--font-kr); font-weight: 700; font-size: 80px; border-bottom: var(--rule); }
 
 /* --- Type B (6–8): single column on the right half --- */
-.slide > .ag-b { position: absolute; left: 1030px; right: var(--margin-x); top: 240px; height: 720px; display: flex; flex-direction: column; }
-.ag-b .ag-item { height: 90px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0; border-bottom: var(--rule); }
-.ag-b .ag-item__no { font-family: var(--font-num); font-weight: 500; font-size: 45px; line-height: 1; }
-.ag-b .ag-item__t { font-family: var(--font-kr); font-weight: 600; font-size: 42px; line-height: 1; text-align: right; }
+.slide > .ag-b { position: absolute; left: calc(50% + var(--gutter) / 2); right: var(--margin-x); top: var(--area-top-short); bottom: var(--content-bottom); display: flex; flex-direction: column; }
+.ag-b .ag-item { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0; border-bottom: var(--rule); }
+.ag-b .ag-item__no { font-family: var(--font-num); font-weight: 500; font-size: var(--fs-note); line-height: 1; }
+.ag-b .ag-item__t { font-family: var(--font-kr); font-weight: 600; font-size: var(--fs-chip); line-height: 1; text-align: right; }
 /* --- Type C (9–16): two B-style columns --- */
-.slide > .ag-c { position: absolute; left: 115px; right: var(--margin-x); top: 240px; height: 720px; display: grid; grid-template-columns: 830px 830px; justify-content: space-between; }
+.slide > .ag-c { position: absolute; left: var(--margin-x); right: var(--margin-x); top: var(--area-top-short); bottom: var(--content-bottom); display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(2 * var(--gutter)); }
 .ag-c__col { display: flex; flex-direction: column; }
-.ag-c .ag-item { height: 90px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0; border-bottom: var(--rule); }
+.ag-c .ag-item { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0; border-bottom: var(--rule); }
 .ag-c .ag-item__no { font-family: var(--font-num); font-weight: 500; font-size: 45px; line-height: 1; }
 .ag-c .ag-item__t { font-family: var(--font-kr); font-weight: 600; font-size: 42px; line-height: 1; text-align: right; }
 
